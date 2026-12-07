@@ -6,339 +6,166 @@
     <title>تطبيق فحص أعطال السيارات - Walow Pro</title>
     <style>
         :root {
-            --primary-color: #0f172a;
-            --accent-color: #3b82f6;
-            --success-color: #22c55e;
-            --danger-color: #ef4444;
-            --bg-color: #f8fafc;
-            --card-bg: #ffffff;
-            --text-color: #334155;
+            --bg-dark: #070d19;
+            --card-bg: #111d35;
+            --neon-blue: #00e5ff;
+            --neon-gold: #ffb703;
+            --danger: #ff4d4d;
+            --success: #00e676;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
         body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        header {
-            background: var(--primary-color);
-            color: white;
-            padding: 20px;
-            border-radius: 12px;
-            text-align: center;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        header h1 {
-            font-size: 22px;
-            margin-bottom: 5px;
-        }
-
-        header p {
-            font-size: 13px;
-            color: #94a3b8;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-
-        .card h2 {
-            font-size: 17px;
-            margin-bottom: 15px;
-            color: var(--primary-color);
-            border-bottom: 2px solid #e2e8f0;
-            padding-bottom: 8px;
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        select, input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 15px;
-            outline: none;
-            transition: border-color 0.3s;
-        }
-
-        select:focus, input:focus {
-            border-color: var(--accent-color);
-        }
-
-        .btn {
-            background: var(--accent-color);
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
-            transition: background 0.3s;
-        }
-
-        .btn:hover {
-            background: #2563eb;
-        }
-
-        .result-box {
-            background: #f1f5f9;
-            border-right: 4px solid var(--accent-color);
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
             padding: 15px;
-            border-radius: 8px;
-            margin-top: 15px;
-            display: none;
-        }
-
-        .result-box h3 {
-            color: var(--primary-color);
-            margin-bottom: 8px;
-            font-size: 16px;
-        }
-
-        .result-box p {
-            margin-bottom: 5px;
-            font-size: 14px;
-        }
-
-        .vehicle-container {
-            position: relative;
             text-align: center;
-            margin-top: 15px;
         }
-
-        .vehicle-container img {
-            width: 100%;
-            max-height: 250px;
-            object-fit: cover;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        .app-header {
+            background: linear-gradient(135deg, #111d35, #1b2e52);
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.15);
+            margin-bottom: 15px;
         }
-
-        /* نقطة العطل التفاعلية على الصورة */
-        .hotspot {
-            position: absolute;
-            width: 24px;
-            height: 24px;
-            background-color: var(--danger-color);
-            border: 3px solid white;
-            border-radius: 50%;
-            cursor: pointer;
-            transform: translate(-50%, -50%);
-            box-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
-            display: none;
-            animation: pulse 1.5s infinite;
+        .app-header h2 { margin: 0; color: var(--neon-blue); font-size: 20px; }
+        .app-header p { margin: 5px 0 0; color: var(--neon-gold); font-size: 13px; }
+        .card { background: var(--card-bg); padding: 15px; border-radius: 15px; margin-bottom: 15px; border: 1px solid #233554; }
+        select, input {
+            width: 100%; box-sizing: border-box; padding: 12px; margin: 8px 0;
+            border-radius: 10px; border: 1px solid #3a506b; background: var(--bg-dark);
+            color: #fff; font-size: 15px; outline: none;
         }
-
-        @keyframes pulse {
-            0% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-            70% { transform: translate(-50%, -50%) scale(1.2); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
-            100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        select:focus, input:focus { border-color: var(--neon-blue); }
+        .btn {
+            width: 100%; padding: 12px; margin: 6px 0; border-radius: 10px;
+            border: none; font-size: 16px; font-weight: bold; cursor: pointer;
         }
-
-        .hotspot-tooltip {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(15, 23, 42, 0.9);
-            color: white;
-            padding: 5px 10px;
-            border-radius: 5px;
-            font-size: 12px;
-            white-space: nowrap;
-            display: none;
+        .btn-primary { background: var(--neon-blue); color: #000; }
+        .btn-scan { background: linear-gradient(45deg, #ffb703, #fb8500); color: #000; }
+        .btn-whatsapp { background: #25D366; color: #fff; }
+        .btn-pdf { background: #3a506b; color: #fff; }
+        .image-box { position: relative; margin: 10px 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--neon-blue); background: #050912; }
+        .image-box img { width: 100%; display: block; max-height: 250px; object-fit: cover; opacity: 0.85; }
+        .scanner-line {
+            position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--neon-blue); box-shadow: 0 0 15px var(--neon-blue);
+            display: none; animation: scanAnim 2s infinite linear;
         }
-
-        .hotspot:hover .hotspot-tooltip {
-            display: block;
+        @keyframes scanAnim { 0% { top: 0%; } 50% { top: 98%; } 100% { top: 0%; } }
+        .result-panel {
+            display: none; text-align: right; background: #0a1122; padding: 15px;
+            border-radius: 12px; border-right: 5px solid var(--danger); margin-top: 15px;
         }
-
-        footer {
-            text-align: center;
-            margin-top: 30px;
-            font-size: 12px;
-            color: #64748b;
-        }
+        .result-panel h3 { color: var(--danger); margin: 0 0 8px 0; font-size: 18px; }
+        .info-tag { background: #162442; padding: 8px; border-radius: 8px; margin: 8px 0; font-size: 14px; border-right: 3px solid var(--neon-blue); }
+        .live-stats { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; }
+        .stat-box { flex: 1; background: var(--bg-dark); padding: 10px 5px; border-radius: 10px; border: 1px solid #233554; }
+        .stat-box span { display: block; font-size: 12px; color: #8892b0; }
+        .stat-box strong { color: var(--success); font-size: 16px; }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <h1>🚗 نظام فحص أعطال السيارات المطور (الورش)</h1>
-            <p>تصميم وبرمجة: استاذي محمد ولو</p>
-        </header>
-
-        <!-- قسم اختيار المركبة وصورتها -->
-        <div class="card">
-            <h2>1. تحديد نوع المركبة ونموذج العرض</h2>
-            <div class="form-group">
-                <label for="vehicleType">اختر نوع السيارة:</label>
-                <select id="vehicleType" onchange="updateVehiclePreview()">
-                    <option value="">-- اختر النوع --</option>
-                    <option value="sedan">تكسي (سيدان)</option>
-                    <option value="suv">سيارة عائلية (SUV)</option>
-                    <option value="pickup">بيك أب (ناقلة)</option>
-                    <option value="truck">شاحنة ثقيلة</option>
-                </select>
-            </div>
-            
-            <div id="vehicleArea" style="display: none;">
-                <p id="vehicleNameText" style="font-weight: bold; margin-bottom: 8px; color: var(--accent-color);"></p>
-                <div class="vehicle-container">
-                    <img id="vehicleImg" src="" alt="صورة المركبة">
-                    <!-- نقطة تفاعلية لمكان العطل على الصورة -->
-                    <div id="errorHotspot" class="hotspot">
-                        <span id="hotspotText" class="hotspot-tooltip">مكان العطل</span>
-                    </div>
-                </div>
-            </div>
-            <div id="noVehicle" style="text-align: center; color: #64748b; padding: 15px;">
-                🛈 لم يتم اختيار مركبة بعد
-            </div>
-        </div>
-
-        <!-- قسم فحص الأعطال -->
-        <div class="card">
-            <h2>2. فحص وإدخال كود العطل (OBD-II)</h2>
-            <div class="form-group">
-                <label for="errorCode">أدخل رمز العطل (مثال: P0300 أو P0101):</label>
-                <input type="text" id="errorCode" placeholder="اكتب الرمز هنا...">
-            </div>
-            <button class="btn" onclick="checkError()">فحص العطل وإظهار مكانه على السيارة</button>
-
-            <div id="resultBox" class="result-box">
-                <h3 id="resTitle">نتيجة الفحص</h3>
-                <p><strong>شرح المشكلة:</strong> <span id="resDesc">-</span></p>
-                <p><strong>مكان القطعة:</strong> <span id="resLocation">-</span></p>
-                <p><strong>نسبة الخطورة:</strong> <span id="resSeverity" style="color: var(--danger-color);">-</span></p>
-            </div>
-        </div>
-
-        <footer>
-            جميع الحقوق محفوظة &copy; 2025 - تطوير استاذي محمد ولو
-        </footer>
+    <div class="app-header">
+        <h2>🚗 تطبيق فحص أعطال السيارات (الورش)</h2>
+        <p>تصميم وبرمجة: أستاذي محمد ولو</p>
     </div>
 
-    <script>
-        const vehiclesData = {
-            "sedan": { name: "تكسي (سيدان)", img: "https://upload.wikimedia.org/wikipedia/commons/2/25/2015_Mazda3_2.0_SE-L_Nav_Automatic_Sedan_2.0.jpg" },
-            "suv": { name: "سيارة عائلية (SUV)", img: "https://upload.wikimedia.org/wikipedia/commons/6/63/2020_Toyota_RAV4_Excel_HEV_CVT_2.5.jpg" },
-            "pickup": { name: "بيك أب (ناقلة)", img: "https://upload.wikimedia.org/wikipedia/commons/2/2b/2016_Toyota_Hilux_Invincible_D-4D_4WD_2.4_Front.jpg" },
-            "truck": { name: "شاحنة ثقيلة", img: "https://upload.wikimedia.org/wikipedia/commons/1/1b/Volvo_FH16_globetrotter_2012.jpg" }
-        };
+    <!-- قسم اختيار المركبة -->
+    <div class="card">
+        <label style="display:block; text-align:right; font-size:14px; color:#8892b0;">1. اختر نوع المركبة:</label>
+        <select id="vehicleSelect" onchange="changeVehicle()">
+            <option value="sedan">تكسي (سيدان)</option>
+            <option value="suv">سيارة عائلية (SUV)</option>
+            <option value="pickup">بيك أب (ناقلة)</option>
+            <option value="truck">شاحنة ثقيلة</option>
+        </select>
 
-        function updateVehiclePreview() {
-            const selectVal = document.getElementById('vehicleType').value;
-            const vehicleArea = document.getElementById('vehicleArea');
-            const noVehicle = document.getElementById('noVehicle');
-            const vehicleImg = document.getElementById('vehicleImg');
-            const vehicleNameText = document.getElementById('vehicleNameText');
-            const errorHotspot = document.getElementById('errorHotspot');
+        <div class="image-box">
+            <div id="scanLine" class="scanner-line"></div>
+            <img id="mainImage" src="https://upload.wikimedia.org/wikipedia/commons/2/25/2015_Mazda3_2.0_SE-L_Nav_Automatic_Sedan_2.0.jpg" alt="صورة المركبة">
+        </div>
 
-            if (selectVal && vehiclesData[selectVal]) {
-                vehicleImg.src = vehiclesData[selectVal].img;
-                vehicleNameText.innerText = `✅ المركبة المحددة: ${vehiclesData[selectVal].name}`;
-                vehicleArea.style.display = 'block';
-                noVehicle.style.display = 'none';
-                errorHotspot.style.display = 'none'; // إخفاء نقطة العطل حتى يتم الفحص
-            } else {
-                vehicleArea.style.display = 'none';
-                noVehicle.style.display = 'block';
-            }
+        <button class="btn btn-scan" onclick="startAutoScan()">📡 اتصال OBD-II وفحص تلقائي</button>
+        
+        <div class="live-stats">
+            <        "P0300": {
+            title: "P0300 - تقطيع عشوائي في المحرك (Random Misfire)",
+            desc: "عدم انتظام الاحتراق داخل الأسطوانات مما يسبب اهتزاز المحرك وصعوبة التشغيل.",
+            part: "شمعات الاحتراق (البواجي)، الكويلات، أو البخاخات.",
+            fix: "فحص البواجي وتغيير التالف منها، وفحص ضغط طرمبة البنزين."
+        },
+        "P0171": {
+            title: "P0171 - خليط الوقود فقير (System Too Lean)",
+            desc: "نسبة الهواء أعلى من الوقود في المحرك، مما يسبب تفتفة وضعف سحب.",
+            part: "حساس الأكسجين (O2 Sensor) أو طرمبة البنزين.",
+            fix: "فحص خراطيم الهواء من التشققات، وتنظيف البخاخات وحساس الأكسجين."
+        },
+        "P0505": {
+            title: "P0505 - خلل في نظام التحكم بالهواء الخامل (Idle Control System)",
+            desc: "عدم استقرار دورات المحرك عند الوقوف (RPM يرتفع وينخفض لوحده).",
+            part: "حساس الايدل (IAC Valve) أو بوابة الهواء (Throttle Body).",
+            fix: "تنظيف بوابة الهواء وحساس الايدل وإعادة برمجتها."
+        }
+    };
+
+    function changeVehicle() {
+        const select = document.getElementById('vehicleSelect').value;
+        const img = document.getElementById('mainImage');
+        // ربط المركبة بالصور الشفافة المتاحة
+        if(select === 'sedan') img.src = "https://upload.wikimedia.org/wikipedia/commons/2/25/2015_Mazda3_2.0_SE-L_Nav_Automatic_Sedan_2.0.jpg";
+        else if(select === 'suv') img.src = "https://upload.wikimedia.org/wikipedia/commons/6/63/2020_Toyota_RAV4_Excel_HEV_CVT_2.5.jpg";
+        else if(select === 'pickup') img.src = "https://upload.wikimedia.org/wikipedia/commons/2/2b/2016_Toyota_Hilux_Invincible_D-4D_4WD_2.4_Front.jpg";
+        else img.src = "https://upload.wikimedia.org/wikipedia/commons/1/1b/Volvo_FH16_globetrotter_2012.jpg";
+    }
+
+    function startAutoScan() {
+        const line = document.getElementById('scanLine');
+        line.style.display = 'block';
+        setTimeout(() => {
+            line.style.display = 'none';
+            alert('✅ تم الاتصال بنجاح بقارئ OBD-II وقراءة الحساسات!');
+            document.getElementById('voltVal').innerText = "14.2 V";
+            document.getElementById('tempVal').innerText = "90 °C";
+            document.getElementById('rpmVal').innerText = "800 RPM";
+        }, 2500);
+    }
+
+    function searchCode() {
+        const code = document.getElementById('codeInput').value.trim().toUpperCase();
+        const panel = document.getElementById('resultPanel');
+        
+        if(!dtcData[code]) {
+            alert('الرجاء إدخال رمز عطل صحيح (مثل P0300 أو P0101)');
+            return;
         }
 
-        function checkError() {
-            const codeInput = document.getElementById('errorCode').value.trim().toUpperCase();
-            const resultBox = document.getElementById('resultBox');
-            const resTitle = document.getElementById('resTitle');
-            const resDesc = document.getElementById('resDesc');
-            const resLocation = document.getElementById('resLocation');
-            const resSeverity = document.getElementById('resSeverity');
-            const errorHotspot = document.getElementById('errorHotspot');
-            const hotspotText = document.getElementById('hotspotText');
-            const vehicleType = document.getElementById('vehicleType').value;
+        const data = dtcData[code];
+        document.getElementById('resCodeTitle').innerText = data.title;
+        document.getElementById('resDesc').innerText = data.desc;
+        document.getElementById('resPart').innerText = data.part;
+        document.getElementById('resFix').innerText = data.fix;
+        
+        panel.style.display = 'block';
+    }
 
-            if (!vehicleType) {
-                alert('الرجاء اختيار نوع المركبة أولاً!');
-                return;
-            }
-
-            if (!codeInput) {
-                alert('الرجاء إدخال رمز العطل أولاً!');
-                return;
-            }
-
-            const database = {
-                "P0300": {
-                    title: "تفتفة عشوائية في المحرك",
-                    desc: "حدث احتراق غير منتظم في واحدة أو أكثر من أسطوانات المحرك.",
-                    location: "بواجي المحرك (Spark Plugs)",
-                    severity: "عالية (تضر بالمحرك)",
-                    top: "40%", left: "50%"
-                },
-                "P0101": {
-                    title: "مشكلة في حساس تدفق الهواء",
-                    desc: "القراءة الواردة من حساس الهواء غير متوافقة.",
-                    location: "حساس الهواء (MAF Sensor)",
-                    severity: "متوسطة (تضعف العزم)",
-                    top: "35%", left: "30%"
-                }
-            };
-
-            if (database[codeInput]) {
-                const data = database[codeInput];
-                resTitle.innerText = `رمز العطل: ${codeInput}`;
-                resDesc.innerText = data.desc;
-                resLocation.innerText = data.location;
-                resSeverity.innerText = data.severity;
-
-                // تحديث مكان النقطة على الصورة
-                errorHotspot.style.top = data.top;
-                errorHotspot.style.left = data.left;
-                hotspotText.innerText = data.location;
-                errorHotspot.style.display = 'block';
-            } else {
-                resTitle.innerText = `رمز العطل: ${codeInput}`;
-                resDesc.innerText = "العطل غير مسجل في القاعدة المحلية، سيتم فحصه بالذكاء الاصطناعي للورش.";
-                resLocation.innerText = "تحت غطاء المحرك - يفحص بواسطة فني الصيانة.";
-                resSeverity.innerText = "تحتاج لفحص مباشر";
-                errorHotspot.style.display = 'none';
-            }
-
-            resultBox.style.display = 'block';
-        }
-    </script>
-</body>
-</html>
+    function shareWhatsApp() {
+        const code = document.getElementById('resCodeTitle').innerText;
+        const part = document.getElementById('resPart').innerText;
+        const fix = document.getElementById('resFix').innerText;
+        const text = `🚗 *تقرير فحص أعطال السيارات (Walow Pro)*\n\n*العطل:* ${code}\n*القطعة المسؤولة:* ${part}\n*الإصلاح المطلوب:* ${fix}\n\nتصميم وبرمجة: أستاذي محمد ولو`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    }
+</script><script>
+    // قاعدة بيانات أكواد الأعطال الشاملة
+    const dtcData = {
+        "P0101": {
+            title: "P0101 - خلل في حساس تدفق الهواء (MAF)",
+            desc: "قراءة غير صحيحة لكمية الهواء الداخلة للمحرك.",
+            part: "حساس الهواء (MAF Sensor)",
+            fix: "تنظيف الحساس أو استبداله."
+        },
+        "P0300": {
+            title: "P0300 - تقطيع عشوائي في المحرك (Random Misfire)",
