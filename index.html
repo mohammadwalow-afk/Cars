@@ -19,48 +19,6 @@
             min-height: 100vh;
         }
 
-        .lock-screen {
-            position: fixed;
-            inset: 0;
-            background: #040812;
-            z-index: 999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 18px;
-        }
-
-        .lock-box {
-            width: 100%;
-            max-width: 430px;
-            background: #101a2e;
-            border: 1px solid #f59e0b;
-            border-radius: 16px;
-            padding: 22px;
-            text-align: center;
-        }
-
-        .lock-box h2 {
-            color: #fbbf24;
-            font-size: 20px;
-            margin-bottom: 6px;
-        }
-
-        .lock-box p {
-            color: #94a3b8;
-            font-size: 13px;
-            margin-bottom: 14px;
-            line-height: 1.6;
-        }
-
-        .lock-err {
-            color: #f87171;
-            font-size: 13px;
-            font-weight: 700;
-            min-height: 20px;
-            margin-top: 8px;
-        }
-
         .container {
             max-width: 780px;
             margin: 0 auto;
@@ -69,10 +27,6 @@
             border-radius: 16px;
             padding: 20px;
             box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-            display: none;
-        }
-
-        .container.unlocked {
             display: block;
         }
 
@@ -108,7 +62,7 @@
             margin-bottom: 6px;
         }
 
-        select, input[type="text"], input[type="password"] {
+        select, input[type="text"] {
             width: 100%;
             padding: 11px 12px;
             border-radius: 10px;
@@ -119,7 +73,7 @@
             outline: none;
         }
 
-        select:focus, input[type="text"]:focus, input[type="password"]:focus {
+        select:focus, input[type="text"]:focus {
             border-color: #38bdf8;
         }
 
@@ -306,21 +260,7 @@
         }
     </style>
 </head>
-<body oncontextmenu="return false;">
-
-    <!-- قفل كلمة المرور وحقوق الملكية -->
-    <div id="lockScreen" class="lock-screen">
-        <div class="lock-box">
-            <h2>🔐 Walow Pro Ultra</h2>
-            <p>© جميع حقوق الملكية محفوظة لـ: <strong>محمد ولو</strong><br>يُمنع نسخ التطبيق أو مشاركته مع الآخرين دون إذن.<br>كلمة المرور الافتراضية: <strong>WALOW2026</strong></p>
-            <div class="form-group">
-                <label for="passInput">أدخل كلمة المرور:</label>
-                <input type="password" id="passInput" placeholder="WALOW2026" onkeydown="if(event.key==='Enter') unlockApp()">
-            </div>
-            <button type="button" class="btn btn-search" onclick="unlockApp()">🔓 دخول</button>
-            <div id="lockErr" class="lock-err"></div>
-        </div>
-    </div>
+<body>
 
     <div id="mainApp" class="container">
         <div class="header">
@@ -425,25 +365,6 @@
     </div>
 
     <script>
-        const ACCESS_PASS = "WALOW2026";
-
-        function unlockApp() {
-            const val = document.getElementById("passInput").value.trim();
-            if (val === ACCESS_PASS) {
-                sessionStorage.setItem("walow_unlocked", "1");
-                document.getElementById("lockScreen").style.display = "none";
-                document.getElementById("mainApp").classList.add("unlocked");
-                document.getElementById("lockErr").innerText = "";
-            } else {
-                document.getElementById("lockErr").innerText = "كلمة المرور غير صحيحة — حقوق الملكية: محمد ولو";
-            }
-        }
-
-        if (sessionStorage.getItem("walow_unlocked") === "1") {
-            document.getElementById("lockScreen").style.display = "none";
-            document.getElementById("mainApp").classList.add("unlocked");
-        }
-
         const dtcData = {
             "P0300": {
                 title: "P0300 — تقطيع عشوائي في المحرك (Random Misfire)",
@@ -538,4 +459,71 @@
         function changeVehicle() {
             const kind = document.getElementById("vehicleSelect").value;
             document.getElementById("customNameGroup").style.display = kind === "other" ? "block" : "none";
-            const 
+            const item = vehiclesMap[kind] || vehiclesMap.sedan;
+            showDiagram(item.file, "المركبة الحالية: " + getVehicleLabel());
+        }
+
+        function startAutoScan() {
+            const line = document.getElementById("scanLine");
+            const alertBox = document.getElementById("scanAlert");
+            line.style.display = "block";
+            alertBox.style.display = "none";
+
+            setTimeout(() => {
+                line.style.display = "none";
+                alertBox.style.display = "block";
+                document.getElementById("voltVal").innerText = "13.8 V";
+                document.getElementById("tempVal").innerText = "98 °C";
+                document.getElementById("rpmVal").innerText = "2500 RPM";
+                pickCode("P0300");
+            }, 1000);
+        }
+
+        function pickCode(code) {
+            document.getElementById("codeInput").value = code;
+            searchCode();
+        }
+
+        function searchCode() {
+            const code = document.getElementById("codeInput").value.trim().toUpperCase();
+            const panel = document.getElementById("resultPanel");
+
+            if (!code) {
+                alert("يرجى إدخال رمز عطل مثل P0300");
+                return;
+            }
+
+            const data = dtcData[code] || {
+                title: `${code} — رمز عطل في منظومة المركبة`,
+                desc: "يتطلب فحص البيانات الحية والفيش والتوصيلات المرتبطة بالرمز.",
+                part: "الوحدة أو الحساس المرتبط بالرمز " + code,
+                fix: "فحص الكود بجهاز الفحص والتأكد من التوصيلات والفيوزات.",
+                diagram: "1000180751.jpg"
+            };
+
+            document.getElementById("resCodeTitle").innerText = data.title;
+            document.getElementById("resVehicle").innerText = getVehicleLabel();
+            document.getElementById("resDesc").innerText = data.desc;
+            document.getElementById("resPart").innerText = data.part;
+            document.getElementById("resFix").innerText = data.fix;
+            panel.style.display = "block";
+
+            if (data.diagram) {
+                showDiagram(data.diagram, `مخطط العطل ${code}`);
+            }
+        }
+
+        function shareWhatsApp() {
+            const car = document.getElementById("resVehicle").innerText || getVehicleLabel();
+            const code = document.getElementById("resCodeTitle").innerText;
+            const desc = document.getElementById("resDesc").innerText;
+            const part = document.getElementById("resPart").innerText;
+            const fix = document.getElementById("resFix").innerText;
+            const text = `🚗 *تقرير فحص أعطال المركبات (Walow Pro Ultra)*\n*المركبة:* ${car}\n*العطل:* ${code}\n*الوصف:* ${desc}\n*القطعة / الحساس المسؤول:* ${part}\n*الإصلاح المطلوب:* ${fix}\n*حقوق الملكية والبرمجة: محمد ولو*`;
+            window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+        }
+
+        changeVehicle();
+    </script>
+</body>
+</html>
