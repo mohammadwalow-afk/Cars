@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق فحص أعطال السيارات - Walow Pro</title>
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --accent-color: #3b82f6;
+            --success-color: #22c55e;
+            --danger-color: #ef4444;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            font-size: 17px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input:focus {
+            border-color: var(--accent-color);
+        }
+
+        .btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #2563eb;
+        }
+
+        .result-box {
+            background: #f1f5f9;
+            border-right: 4px solid var(--accent-color);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .result-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .result-box p {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .vehicle-container {
+            position: relative;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .vehicle-container img {
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* نقطة العطل التفاعلية على الصورة */
+        .hotspot {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background-color: var(--danger-color);
+            border: 3px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+            display: none;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: translate(-50%, -50%) scale(1.2); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .hotspot-tooltip {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.9);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            white-space: nowrap;
+            display: none;
+        }
+
+        .hotspot:hover .hotspot-tooltip {
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🚗 نظام فحص أعطال السيارات المطور (الورش)</h1>
+            <p>تصميم وبرمجة: استاذي محمد ولو</p>
+        </header>
+
+        <!-- قسم اختيار المركبة وصورتها -->
+        <div class="card">
+            <h2>1. تحديد نوع المركبة ونموذج العرض</h2>
+            <div class="form-group">
+                <label for="vehicleType">اختر نوع السيارة:</label>
+                <select id="vehicleType" onchange="updateVehiclePreview()">
+                    <option value="">-- اختر النوع --</option>
+                    <option value="sedan">تكسي (سيدان)</option>
+                    <option value="suv">سيارة عائلية (SUV)</option>
+                    <option value="pickup">بيك أب (ناقلة)</option>
+                    <option value="truck">شاحنة ثقيلة</option>
+                </select>
+            </div>
+            
+            <div id="vehicleArea" style="display: none;">
+                <p id="vehicleNameText" style="font-weight: bold; margin-bottom: 8px; color: var(--accent-color);"></p>
+                <div class="vehicle-container">
+                    <img id="vehicleImg" src="" alt="صورة المركبة">
+                    <!-- نقطة تفاعلية لمكان العطل على الصورة -->
+                    <div id="errorHotspot" class="hotspot">
+                        <span id="hotspotText" class="hotspot-tooltip">مكان العطل</span>
+                    </div>
+                </div>
+            </div>
+            <div id="noVehicle" style="text-align: center; color: #64748b; padding: 15px;">
+                🛈 لم يتم اختيار مركبة بعد
+            </div>
+        </div>
+
+        <!-- قسم فحص الأعطال -->
+        <div class="card">
+            <h2>2. فحص وإدخال كود العطل (OBD-II)</h2>
+            <div class="form-group">
+                <label for="errorCode">أدخل رمز العطل (مثال: P0300 أو P0101):</label>
+                <input type="text" id="errorCode" placeholder="اكتب الرمز هنا...">
+            </div>
+            <button class="btn" onclick="checkError()">فحص العطل وإظهار مكانه على السيارة</button>
+
+            <div id="resultBox" class="result-box">
+                <h3 id="resTitle">نتيجة الفحص</h3>
+                <p><strong>شرح المشكلة:</strong> <span id="resDesc">-</span></p>
+                <p><strong>مكان القطعة:</strong> <span id="resLocation">-</span></p>
+                <p><strong>نسبة الخطورة:</strong> <span id="resSeverity" style="color: var(--danger-color);">-</span></p>
+            </div>
+        </div>
+
+        <footer>
+            جميع الحقوق محفوظة &copy; 2025 - تطوير استاذي محمد ولو
+        </footer>
+    </div>
+
+    <script>
+        const vehiclesData = {
+            "sedan": { name: "تكسي (سيدان)", img: "https://upload.wikimedia.org/wikipedia/commons/2/25/2015_Mazda3_2.0_SE-L_Nav_Automatic_Sedan_2.0.jpg" },
+            "suv": { name: "سيارة عائلية (SUV)", img: "https://upload.wikimedia.org/wikipedia/commons/6/63/2020_Toyota_RAV4_Excel_HEV_CVT_2.5.jpg" },
+            "pickup": { name: "بيك أب (ناقلة)", img: "https://upload.wikimedia.org/wikipedia/commons/2/2b/2016_Toyota_Hilux_Invincible_D-4D_4WD_2.4_Front.jpg" },
+            "truck": { name: "شاحنة ثقيلة", img: "https://upload.wikimedia.org/wikipedia/commons/1/1b/Volvo_FH16_globetrotter_2012.jpg" }
+        };
+
+        function updateVehiclePreview() {
+            const selectVal = document.getElementById('vehicleType').value;
+            const vehicleArea = document.getElementById('vehicleArea');
+            const noVehicle = document.getElementById('noVehicle');
+            const vehicleImg = document.getElementById('vehicleImg');
+            const vehicleNameText = document.getElementById('vehicleNameText');
+            const errorHotspot = document.getElementById('errorHotspot');
+
+            if (selectVal && vehiclesData[selectVal]) {
+                vehicleImg.src = vehiclesData[selectVal].img;
+                vehicleNameText.innerText = `✅ المركبة المحددة: ${vehiclesData[selectVal].name}`;
+                vehicleArea.style.display = 'block';
+                noVehicle.style.display = 'none';
+                errorHotspot.style.display = 'none'; // إخفاء نقطة العطل حتى يتم الفحص
+            } else {
+                vehicleArea.style.display = 'none';
+                noVehicle.style.display = 'block';
+            }
+        }
+
+        function checkError() {
+            const codeInput = document.getElementById('errorCode').value.trim().toUpperCase();
+            const resultBox = document.getElementById('resultBox');
+            const resTitle = document.getElementById('resTitle');
+            const resDesc = document.getElementById('resDesc');
+            const resLocation = document.getElementById('resLocation');
+            const resSeverity = document.getElementById('resSeverity');
+            const errorHotspot = document.getElementById('errorHotspot');
+            const hotspotText = document.getElementById('hotspotText');
+            const vehicleType = document.getElementById('vehicleType').value;
+
+            if (!vehicleType) {
+                alert('الرجاء اختيار نوع المركبة أولاً!');
+                return;
+            }
+
+            if (!codeInput) {
+                alert('الرجاء إدخال رمز العطل أولاً!');
+                return;
+            }
+
+            const database = {
+                "P0300": {
+                    title: "تفتفة عشوائية في المحرك",
+                    desc: "حدث احتراق غير منتظم في واحدة أو أكثر من أسطوانات المحرك.",
+                    location: "بواجي المحرك (Spark Plugs)",
+                    severity: "عالية (تضر بالمحرك)",
+                    top: "40%", left: "50%"
+                },
+                "P0101": {
+                    title: "مشكلة في حساس تدفق الهواء",
+                    desc: "القراءة الواردة من حساس الهواء غير متوافقة.",
+                    location: "حساس الهواء (MAF Sensor)",
+                    severity: "متوسطة (تضعف العزم)",
+                    top: "35%", left: "30%"
+                }
+            };
+
+            if (database[codeInput]) {
+                const data = database[codeInput];
+                resTitle.innerText = `رمز العطل: ${codeInput}`;
+                resDesc.innerText = data.desc;
+                resLocation.innerText = data.location;
+                resSeverity.innerText = data.severity;
+
+                // تحديث مكان النقطة على الصورة
+                errorHotspot.style.top = data.top;
+                errorHotspot.style.left = data.left;
+                hotspotText.innerText = data.location;
+                errorHotspot.style.display = 'block';
+            } else {
+                resTitle.innerText = `رمز العطل: ${codeInput}`;
+                resDesc.innerText = "العطل غير مسجل في القاعدة المحلية، سيتم فحصه بالذكاء الاصطناعي للورش.";
+                resLocation.innerText = "تحت غطاء المحرك - يفحص بواسطة فني الصيانة.";
+                resSeverity.innerText = "تحتاج لفحص مباشر";
+                errorHotspot.style.display = 'none';
+            }
+
+            resultBox.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
