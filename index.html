@@ -13,29 +13,37 @@
         }
 
         body {
-            background-color: #060b16;
+            background-color: #050a14;
             color: #f1f5f9;
-            padding: 16px;
+            padding: 14px;
             min-height: 100vh;
         }
 
+        .ltr {
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
         .container {
-            max-width: 780px;
+            max-width: 860px;
             margin: 0 auto;
-            background: #101a2e;
-            border: 1px solid #243658;
-            border-radius: 16px;
+            background: #0f192c;
+            border: 1px solid #233554;
+            border-radius: 18px;
             padding: 20px;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-            display: block;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
         }
 
         .header {
-            text-align: center;
-            background: #080f1e;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: linear-gradient(135deg, #070e1c, #11203d);
             border: 1px solid #f59e0b;
-            border-radius: 12px;
-            padding: 14px;
+            border-radius: 14px;
+            padding: 16px;
             margin-bottom: 18px;
         }
 
@@ -47,33 +55,63 @@
 
         .header p {
             font-size: 13px;
-            color: #94a3b8;
+            color: #cbd5e1;
+        }
+
+        .badge-pro {
+            background: rgba(245, 158, 11, 0.16);
+            border: 1px solid #fbbf24;
+            color: #fbbf24;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .section-card {
+            background: #091120;
+            border: 1px solid #1e2f4d;
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 10px;
         }
 
         .form-group {
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         label {
             display: block;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
             color: #e2e8f0;
             margin-bottom: 6px;
         }
 
-        select, input[type="text"] {
+        select, input[type="text"], input[type="password"], input[type="number"], input[type="range"] {
             width: 100%;
-            padding: 11px 12px;
+            padding: 10px 12px;
             border-radius: 10px;
             border: 1px solid #334155;
-            background: #080f1e;
+            background: #060b16;
             color: #ffffff;
             font-size: 14px;
             outline: none;
         }
 
-        select:focus, input[type="text"]:focus {
+        input[type="range"] {
+            padding: 6px 0;
+            accent-color: #22d3ee;
+        }
+
+        select:focus, input[type="text"]:focus, input[type="password"]:focus, input[type="number"]:focus {
             border-color: #38bdf8;
         }
 
@@ -83,8 +121,14 @@
             gap: 10px;
         }
 
-        @media (max-width: 600px) {
-            .row-2 {
+        .row-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        @media (max-width: 650px) {
+            .row-2, .row-3 {
                 grid-template-columns: 1fr;
             }
         }
@@ -95,14 +139,14 @@
             border: 1px solid #243658;
             border-radius: 12px;
             padding: 12px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             text-align: center;
             overflow: hidden;
         }
 
-        .vehicle-box img, .vehicle-box svg {
+        .vehicle-box img {
             width: 100%;
-            max-height: 295px;
+            max-height: 300px;
             object-fit: contain;
             border-radius: 8px;
             display: block;
@@ -137,7 +181,7 @@
 
         .btn {
             width: 100%;
-            padding: 12px 14px;
+            padding: 11px 14px;
             border: none;
             border-radius: 10px;
             font-size: 14px;
@@ -156,6 +200,11 @@
             color: #ffffff;
         }
 
+        .btn-ai {
+            background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+            color: #ffffff;
+        }
+
         .btn-slate {
             background: #1e293b;
             color: #e2e8f0;
@@ -167,6 +216,17 @@
             color: #ffffff;
         }
 
+        .btn-speak {
+            background: linear-gradient(135deg, #06b6d4, #2563eb);
+            color: #ffffff;
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.16);
+            color: #fca5a5;
+            border: 1px solid #ef4444;
+        }
+
         .chips {
             display: flex;
             flex-wrap: wrap;
@@ -175,12 +235,12 @@
         }
 
         .chip {
-            background: #1e293b;
+            background: #172338;
             color: #e2e8f0;
             border: 1px solid #334155;
             border-radius: 999px;
             padding: 6px 12px;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 700;
             cursor: pointer;
         }
@@ -190,15 +250,8 @@
             color: #38bdf8;
         }
 
-        .telemetry {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 12px;
-        }
-
         .stat {
-            background: #080f1e;
+            background: #060b16;
             border: 1px solid #243658;
             border-radius: 10px;
             padding: 10px;
@@ -218,24 +271,55 @@
 
         .result-panel {
             display: none;
-            margin-top: 16px;
-            background: #080f1e;
+            margin-top: 14px;
+            background: #060b16;
             border: 1px solid #334155;
             border-right: 4px solid #ef4444;
             border-radius: 12px;
-            padding: 14px;
+            padding: 16px;
+        }
+
+        .result-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
         }
 
         .result-panel h2 {
             font-size: 17px;
             color: #f87171;
-            margin-bottom: 10px;
+        }
+
+        .sev-pill {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            background: rgba(239, 68, 68, 0.18);
+            color: #fca5a5;
+            border: 1px solid #ef4444;
         }
 
         .result-row {
             font-size: 14px;
             line-height: 1.65;
             margin-bottom: 8px;
+        }
+
+        .ai-box {
+            display: none;
+            margin-top: 12px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid #8b5cf6;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: #ede9fe;
+            white-space: pre-line;
         }
 
         .alert-msg {
@@ -250,6 +334,32 @@
             text-align: center;
         }
 
+        .voice-note {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .history-list {
+            margin-top: 10px;
+            display: grid;
+            gap: 8px;
+        }
+
+        .history-item {
+            background: #060b16;
+            border: 1px solid #233554;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 13px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
         .footer {
             margin-top: 18px;
             text-align: center;
@@ -258,272 +368,187 @@
             border-top: 1px solid #243658;
             padding-top: 12px;
         }
+
+        @media print {
+            body {
+                background: #ffffff;
+                color: #000000;
+                padding: 0;
+            }
+            .btn, .chips, .section-card:first-of-type, .history-box {
+                display: none !important;
+            }
+            .container, .result-panel, .section-card, .ai-box {
+                background: #ffffff;
+                color: #000000;
+                border-color: #cbd5e1;
+                box-shadow: none;
+            }
+        }
     </style>
 </head>
 <body>
 
     <div id="mainApp" class="container">
         <div class="header">
-            <h1>🚗 تطبيق فحص أعطال المركبات (الورش)</h1>
-            <p>© حقوق الملكية والبرمجة: أستاذي محمد ولو</p>
+            <div>
+                <h1 id="uiTitle">🚗 تطبيق فحص أعطال المركبات الاحترافي (الورش)</h1>
+                <p id="uiOwner">© حقوق الملكية والبرمجة: أستاذي محمد ولو</p>
+            </div>
+            <div class="badge-pro" id="uiEdition">AI + PRO COMMERCIAL</div>
         </div>
 
-        <!-- 1. اختيار نوع المركبة ومجلد الصور -->
-        <div class="row-2">
+        <!-- إعدادات اللغة والسرعة الصوتية والذكاء الاصطناعي -->
+        <div class="section-card">
+            <div class="section-title" id="secLangTitle">🌐 اللغة والصوت البشري والذكاء الاصطناعي</div>
+            <div class="row-2">
+                <div class="form-group">
+                    <label id="lblLang" for="langSelect">اللغة / زمان / Language:</label>
+                    <select id="langSelect" onchange="changeLanguage()">
+                        <option value="ar">العربية</option>
+                        <option value="ckb">کوردی سۆرانی (الكردية السورانية)</option>
+                        <option value="en">English (الإنجليزية)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label id="lblRate" for="speechRate">🗣️ سرعة النطق البشري (<span id="rateVal" class="ltr">0.95x</span>):</label>
+                    <input type="range" id="speechRate" min="0.7" max="1.3" step="0.05" value="0.95" oninput="updateRateLabel()">
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label id="lblApiKey" for="geminiKeyInput">🔑 مفتاح Gemini API للذكاء الاصطناعي (اختياري — يُحفظ محلياً):</label>
+                <div class="row-2">
+                    <input type="password" id="geminiKeyInput" class="ltr" placeholder="AIza..." oninput="saveApiKey()">
+                    <button type="button" class="btn btn-slate" id="btnToggleKey" onclick="toggleKeyVisibility()">👁️ إظهار / إخفاء المفتاح</button>
+                </div>
+                <div class="voice-note" id="aiKeyNote">يعمل الذكاء الاصطناعي فوراً حتى بدون مفتاح عبر المحرك المحلي الذكي، وعند إدخال مفتاح Gemini يفعّل التحليل السحابي المباشر.</div>
+            </div>
+        </div>
+
+        <!-- بيانات العميل والمركبة -->
+        <div class="section-card">
+            <div class="section-title" id="secVehicleTitle">1. بيانات العميل والمركبة</div>
+            <div class="row-3">
+                <div class="form-group">
+                    <label id="lblClient" for="clientInput">اسم العميل / الورشة:</label>
+                    <input type="text" id="clientInput" placeholder="مثال: ورشة السليمانية">
+                </div>
+                <div class="form-group">
+                    <label id="lblModel" for="modelInput">الموديل / السنة:</label>
+                    <input type="text" id="modelInput" placeholder="مثال: 2021">
+                </div>
+                <div class="form-group">
+                    <label id="lblPlate" for="plateInput">رقم المركبة / الشاسيه:</label>
+                    <input type="text" id="plateInput" placeholder="مثال: 14-5820">
+                </div>
+            </div>
+
             <div class="form-group">
-                <label for="vehicleSelect">1. اختر نوع المركبة:</label>
+                <label id="lblVehicle" for="vehicleSelect">نوع المركبة:</label>
                 <select id="vehicleSelect" onchange="changeVehicle()">
-                    <option value="sedan">تكسي / سيدان (1000180773.jpg)</option>
-                    <option value="suv">سيارة عائلية / SUV (1000180774.jpg)</option>
-                    <option value="pickup">بيك أب / ناقلة (1000180775.jpg)</option>
-                    <option value="truck">شاحنة ثقيلة (1000180776.jpg)</option>
-                    <option value="ev">كهربائية / بطارية (1000180772.jpg)</option>
-                    <option value="bus">باصات / حافلات (1000180771.jpg)</option>
-                    <option value="moto">ميتورات / دراجات (1000180770.jpg)</option>
+                    <option value="sedan">تكسي / سيدان</option>
+                    <option value="suv">سيارة عائلية / SUV</option>
+                    <option value="pickup">بيك أب / ناقلة</option>
+                    <option value="truck">شاحنة ثقيلة</option>
+                    <option value="ev">كهربائية / بطارية</option>
+                    <option value="bus">باصات / حافلات</option>
+                    <option value="moto">ميتورات / دراجات</option>
                     <option value="other">نوع سيارة أخرى (مخصص)</option>
                 </select>
             </div>
-            <div class="form-group">
-                <label for="imgFolderInput">مجلد الصور (اختياري، مثلاً images/):</label>
-                <input type="text" id="imgFolderInput" placeholder="مثال: images/ أو اتركه فارغاً" oninput="changeVehicle()">
+
+            <div id="customNameGroup" class="form-group" style="display: none;">
+                <label id="lblCustom" for="customNameInput">اكتب اسم السيارة أو المركبة الأخرى:</label>
+                <input type="text" id="customNameInput" placeholder="مثال: كيا، تويوتا، هيونداي، جرار..." oninput="updateCaptionOnly()">
             </div>
-        </div>
 
-        <div id="customNameGroup" class="form-group" style="display: none;">
-            <label for="customNameInput">اكتب اسم السيارة أو المركبة الأخرى:</label>
-            <input type="text" id="customNameInput" placeholder="مثال: كيا، تويوتا، هيونداي، جرار..." oninput="updateCaptionOnly()">
-        </div>
-
-        <div class="vehicle-box">
-            <div id="scanLine" class="scan-line"></div>
-            <div id="mediaStage"></div>
-            <div id="vehicleCaption" class="vehicle-caption">المركبة الحالية: تكسي / سيدان</div>
-        </div>
-
-        <div class="row-2">
-            <button type="button" class="btn btn-scan" onclick="startAutoScan()">📡 اتصال OBD-II وفحص تلقائي</button>
-            <button type="button" class="btn btn-slate" onclick="showDiagram('1000180753.jpg', 'شاشة القراءات الحية OBD-II')">📊 القراءات الحية</button>
-        </div>
-
-        <div class="chips" style="justify-content: center; margin-bottom: 10px;">
-            <button type="button" class="chip" onclick="showDiagram('1000180757.jpg', 'البطارية والدينامو والفولتية')">🔋 البطارية والدينامو</button>
-            <button type="button" class="chip" onclick="showDiagram('1000180754.jpg', 'مسارات الزيت والتبريد والحساسات')">🛢️ الزيت والتبريد</button>
-            <button type="button" class="chip" onclick="showDiagram('1000180751.jpg', 'حساسات الهواء والأكسجين والكرنك')">🎛️ الحساسات</button>
-            <button type="button" class="chip" onclick="showDiagram('1000180752.jpg', 'القطع والفلاتر والتوربو والمساعدات')">🔧 القطع والفلاتر</button>
-            <button type="button" class="chip" onclick="showDiagram('1000180756.jpg', 'رموز المؤشرات والتحذيرات')">⚠️ المؤشرات</button>
-            <button type="button" class="chip" onclick="showDiagram('1000180750.jpg', 'ملخص التقرير النهائي والتكلفة')">📄 التقرير النهائي</button>
-        </div>
-
-        <div id="scanAlert" class="alert-msg">✅ تم الاتصال بنجاح بقارئ OBD-II وقراءة الحساسات!</div>
-
-        <div class="telemetry">
-            <div class="stat">
-                <span>الفولتية</span>
-                <strong id="voltVal">14.2 V</strong>
+            <div class="vehicle-box">
+                <div id="scanLine" class="scan-line"></div>
+                <img id="activeImg" src="" alt="مخطط المركبة">
+                <div id="vehicleCaption" class="vehicle-caption">المركبة الحالية: تكسي / سيدان</div>
             </div>
-            <div class="stat">
-                <span>الحرارة</span>
-                <strong id="tempVal">90 °C</strong>
-            </div>
-            <div class="stat">
-                <span>دوران المحرك</span>
-                <strong id="rpmVal">800 RPM</strong>
-            </div>
-        </div>
 
-        <!-- 2. خانة إدخال رمز العطل مثل P0300 -->
-        <div class="form-group" style="margin-top: 16px;">
-            <label for="codeInput">2. أدخل رمز العطل (مثال: P0300):</label>
-            <input type="text" id="codeInput" placeholder="اكتب الرمز مثل P0300 أو P0171 أو P0505 أو P0562..." onkeydown="if(event.key==='Enter') searchCode()">
-            <div class="chips">
-                <button type="button" class="chip" onclick="pickCode('P0300')">P0300</button>
-                <button type="button" class="chip" onclick="pickCode('P0171')">P0171</button>
-                <button type="button" class="chip" onclick="pickCode('P0505')">P0505</button>
-                <button type="button" class="chip" onclick="pickCode('P0562')">P0562</button>
-                <button type="button" class="chip" onclick="pickCode('P0118')">P0118</button>
-            </div>
-        </div>
-
-        <button type="button" class="btn btn-search" onclick="searchCode()">🔍 فحص وإظهار العطل</button>
-
-        <!-- لوحة النتيجة -->
-        <div id="resultPanel" class="result-panel">
-            <h2 id="resCodeTitle">الرمز</h2>
-            <div class="result-row"><strong>المركبة:</strong> <span id="resVehicle" style="color:#38bdf8;"></span></div>
-            <div class="result-row"><strong>الوصف:</strong> <span id="resDesc"></span></div>
-            <div class="result-row"><strong>القطعة / الحساس المسؤول:</strong> <span id="resPart" style="color:#fbbf24;"></span></div>
-            <div class="result-row"><strong>الإصلاح المطلوب:</strong> <span id="resFix" style="color:#4ade80;"></span></div>
             <div class="row-2">
-                <button type="button" class="btn btn-wa" onclick="shareWhatsApp()">📲 إرسال التقرير عبر واتساب</button>
-                <button type="button" class="btn btn-slate" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+                <button type="button" class="btn btn-scan" id="btnScan" onclick="startAutoScan()">📡 اتصال <span class="ltr">OBD-II</span> وفحص تلقائي</button>
+                <button type="button" class="btn btn-slate" id="btnLive" onclick="showScene('telemetry', uiText[currentLang].sceneTelemetry)">📊 القراءات الحية</button>
+            </div>
+
+            <div class="chips" style="justify-content: center; margin-top: 10px;">
+                <button type="button" class="chip" id="btnBat" onclick="showScene('battery', uiText[currentLang].sceneBattery)">🔋 البطارية والدينامو</button>
+                <button type="button" class="chip" id="btnCool" onclick="showScene('cooling', uiText[currentLang].sceneCooling)">🛢️ الزيت والتبريد</button>
+                <button type="button" class="chip" id="btnSens" onclick="showScene('sensors', uiText[currentLang].sceneSensors)">🎛️ الحساسات</button>
+                <button type="button" class="chip" id="btnBrk" onclick="showScene('brakes', uiText[currentLang].sceneBrakes)">🛑 الفرامل و<span class="ltr">ABS</span></button>
+                <button type="button" class="chip" id="btnFuel" onclick="showScene('fuel', uiText[currentLang].sceneFuel)">⛽ الوقود والعادم</button>
+                <button type="button" class="chip" id="btnRep" onclick="showScene('report', uiText[currentLang].sceneReport)">📄 التقرير النهائي</button>
+            </div>
+
+            <div id="scanAlert" class="alert-msg">✅ تم الاتصال بنجاح بقارئ <span class="ltr">OBD-II</span> وقراءة الحساسات!</div>
+
+            <div class="telemetry">
+                <div class="stat">
+                    <span id="statVoltLbl">الفولتية</span>
+                    <strong id="voltVal" class="ltr">14.2 V</strong>
+                </div>
+                <div class="stat">
+                    <span id="statTempLbl">الحرارة</span>
+                    <strong id="tempVal" class="ltr">90 °C</strong>
+                </div>
+                <div class="stat">
+                    <span id="statHealthLbl">حالة المركبة</span>
+                    <strong id="healthVal" class="ltr">95%</strong>
+                </div>
             </div>
         </div>
 
-        <div class="footer">
-            © جميع حقوق الملكية محفوظة لـ: <strong>محمد ولو</strong> — Walow Pro Ultra
-        </div>
-    </div>
+        <!-- الفحص بالأكواد وتقدير التكلفة -->
+        <div class="section-card">
+            <div class="section-title" id="secDiagTitle">2. فحص رمز العطل والذكاء الاصطناعي وتقدير التكلفة</div>
+            <div class="form-group">
+                <label id="lblCode" for="codeInput">أدخل رمز العطل (مثال: <span class="ltr">P0300</span>):</label>
+                <input type="text" id="codeInput" placeholder="اكتب الرمز مثل P0300 أو P0171 أو P0700..." onkeydown="if(event.key==='Enter') searchCode()">
+                <div class="chips">
+                    <button type="button" class="chip ltr" onclick="pickCode('P0300')">P0300</button>
+                    <button type="button" class="chip ltr" onclick="pickCode('P0171')">P0171</button>
+                    <button type="button" class="chip ltr" onclick="pickCode('P0505')">P0505</button>
+                    <button type="button" class="chip ltr" onclick="pickCode('P0562')">P0562</button>
+                    <button type="button" class="chip ltr" onclick="pickCode('P0118')">P0118</button>
+                    <button type="button" class="chip ltr" onclick="pickCode('C0035')">C0035</button>
+                    <button type="button" class="chip ltr" onclick="pickCode('P0700')">P0700</button>
+                    <button type="button" class="chip ltr" onclick="pickCode('U0100')">U0100</button>
+                </div>
+            </div>
 
-    <script>
-        const dtcData = {
-            "P0300": {
-                title: "P0300 — تقطيع عشوائي في المحرك (Random Misfire)",
-                desc: "عدم انتظام الاحتراق داخل الأسطوانات مما يسبب اهتزاز المحرك وصعوبة التشغيل.",
-                part: "شمعات الاحتراق (البواجي)، الكويلات، البخاخات، أو حساس الكرنك.",
-                fix: "فحص البواجي والبخاخات ومقارنة حالتها وتغيير التالف وفحص الكويلات.",
-                diagram: "1000180758.jpg"
-            },
-            "P0171": {
-                title: "P0171 — خليط الوقود فقير (System Too Lean)",
-                desc: "نسبة الهواء أعلى من الوقود في المحرك، مما يسبب تفتفة وضعف سحب.",
-                part: "منظومة الوقود، طرمبة البنزين، البخاخات، أو حساس الأكسجين.",
-                fix: "فحص ضغط الوقود وخراطيم الهواء وتنظيف البخاخات وحساس الأكسجين.",
-                diagram: "1000180765.jpg"
-            },
-            "P0505": {
-                title: "P0505 — خلل في نظام التحكم بالهواء الخامل (Idle Control System)",
-                desc: "عدم استقرار دورات المحرك عند الوقوف (RPM يرتفع وينخفض لوحده).",
-                part: "حساس الأيدل (IAC Valve) أو بوابة الهواء (Throttle Body).",
-                fix: "تنظيف بوابة الهواء وحساس الأيدل وإعادة برمجتها.",
-                diagram: "1000180751.jpg"
-            },
-            "P0562": {
-                title: "P0562 — انخفاض فولتية النظام الكهربائي",
-                desc: "هبوط الفولتية أو ضعف شحن البطارية وتلف/كبريت الخلايا.",
-                part: "البطارية، الدينامو، أو أقطاب وكوابل البطارية.",
-                fix: "فحص البطارية والدينامو وتنظيف الأقطاب والتأكد من ثبات الفولتية.",
-                diagram: "1000180757.jpg"
-            },
-            "P0118": {
-                title: "P0118 — ارتفاع إشارة حساس حرارة المحرك",
-                desc: "ارتفاع قراءة حرارة المحرك أو خلل في مسار التبريد والزيت.",
-                part: "حساس حرارة التبريد، الثرموستات، الرديتر، أو مستوى الزيت.",
-                fix: "فحص حساس الحرارة ومستوى سائل التبريد والزيت والمراوح.",
-                diagram: "1000180754.jpg"
-            }
-        };
+            <div class="row-2">
+                <div class="form-group">
+                    <label id="lblPartsCost" for="partsCostInput">تكلفة القطع التقديرية:</label>
+                    <input type="number" id="partsCostInput" min="0" step="1" value="0" oninput="refreshTotalCost()">
+                </div>
+                <div class="form-group">
+                    <label id="lblLaborCost" for="laborCostInput">أجور اليد التقديرية:</label>
+                    <input type="number" id="laborCostInput" min="0" step="1" value="0" oninput="refreshTotalCost()">
+                </div>
+            </div>
 
-        const vehiclesMap = {
-            sedan: { label: "تكسي / سيدان", file: "1000180773.jpg" },
-            suv: { label: "سيارة عائلية / SUV", file: "1000180774.jpg" },
-            pickup: { label: "بيك أب / ناقلة", file: "1000180775.jpg" },
-            truck: { label: "شاحنة ثقيلة", file: "1000180776.jpg" },
-            ev: { label: "كهربائية / بطارية", file: "1000180772.jpg" },
-            bus: { label: "باصات / حافلات", file: "1000180771.jpg" },
-            moto: { label: "ميتورات / دراجات", file: "1000180770.jpg" },
-            other: { label: "مركبة مخصصة", file: "1000180773.jpg" }
-        };
+            <div class="row-2">
+                <button type="button" class="btn btn-search" id="btnSearch" onclick="searchCode()">🔍 فحص وإظهار العطل</button>
+                <button type="button" class="btn btn-ai" id="btnAiAnalyze" onclick="runAiAnalysis()">🤖 تحليل ذكي بالذكاء الاصطناعي</button>
+            </div>
 
-        function getFolderPrefix() {
-            const raw = document.getElementById("imgFolderInput").value.trim();
-            if (!raw) return "";
-            return raw.endsWith("/") ? raw : raw + "/";
-        }
+            <div id="resultPanel" class="result-panel">
+                <div class="result-top">
+                    <h2 id="resCodeTitle">الرمز</h2>
+                    <span id="resSeverity" class="sev-pill">HIGH</span>
+                </div>
+                <div class="result-row"><strong id="lblResVeh">المركبة:</strong> <span id="resVehicle" style="color:#38bdf8;"></span></div>
+                <div class="result-row"><strong id="lblResMeta">البيانات:</strong> <span id="resMeta" style="color:#cbd5e1;"></span></div>
+                <div class="result-row"><strong id="lblResDesc">الوصف:</strong> <span id="resDesc"></span></div>
+                <div class="result-row"><strong id="lblResPart">القطعة / الحساس المسؤول:</strong> <span id="resPart" style="color:#fbbf24;"></span></div>
+                <div class="result-row"><strong id="lblResFix">الإصلاح المطلوب:</strong> <span id="resFix" style="color:#4ade80;"></span></div>
+                <div class="result-row"><strong id="lblResCost">التكلفة الإجمالية التقديرية:</strong> <span id="resCost" class="ltr" style="color:#fbbf24;font-weight:700;">0</span></div>
 
-        function getVehicleLabel() {
-            const kind = document.getElementById("vehicleSelect").value;
-            if (kind === "other") {
-                return document.getElementById("customNameInput").value.trim() || "مركبة مخصصة";
-            }
-            return (vehiclesMap[kind] && vehiclesMap[kind].label) || "مركبة";
-        }
+                <div id="aiAnalysisBox" class="ai-box"></div>
 
-        function updateCaptionOnly() {
-            const kind = document.getElementById("vehicleSelect").value;
-            const file = (vehiclesMap[kind] && vehiclesMap[kind].file) || "";
-            document.getElementById("vehicleCaption").innerText = `المركبة الحالية: ${getVehicleLabel()} — ${getFolderPrefix() + file}`;
-        }
-
-        function fallbackSvgHtml(titleText) {
-            return `
-                <svg viewBox="0 0 600 190" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="600" height="190" fill="#060c18"/>
-                    <path d="M85 152 L105 116 L195 110 L265 68 L395 68 L452 110 L522 118 L532 152 Z" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2.5"/>
-                    <circle cx="155" cy="154" r="28" fill="#090d16" stroke="#38bdf8" stroke-width="3"/>
-                    <circle cx="445" cy="154" r="28" fill="#090d16" stroke="#38bdf8" stroke-width="3"/>
-                    <text x="300" y="28" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="bold">${titleText}</text>
-                </svg>
-            `;
-        }
-
-        function showDiagram(fileName, captionText) {
-            const stage = document.getElementById("mediaStage");
-            const fullSrc = getFolderPrefix() + fileName;
-            document.getElementById("vehicleCaption").innerText = `${captionText} — ${fullSrc}`;
-            stage.innerHTML = `<img id="activeImg" src="${fullSrc}" alt="${captionText}">`;
-            document.getElementById("activeImg").onerror = function () {
-                stage.innerHTML = fallbackSvgHtml(captionText);
-            };
-        }
-
-        function changeVehicle() {
-            const kind = document.getElementById("vehicleSelect").value;
-            document.getElementById("customNameGroup").style.display = kind === "other" ? "block" : "none";
-            const item = vehiclesMap[kind] || vehiclesMap.sedan;
-            showDiagram(item.file, "المركبة الحالية: " + getVehicleLabel());
-        }
-
-        function startAutoScan() {
-            const line = document.getElementById("scanLine");
-            const alertBox = document.getElementById("scanAlert");
-            line.style.display = "block";
-            alertBox.style.display = "none";
-
-            setTimeout(() => {
-                line.style.display = "none";
-                alertBox.style.display = "block";
-                document.getElementById("voltVal").innerText = "13.8 V";
-                document.getElementById("tempVal").innerText = "98 °C";
-                document.getElementById("rpmVal").innerText = "2500 RPM";
-                pickCode("P0300");
-            }, 1000);
-        }
-
-        function pickCode(code) {
-            document.getElementById("codeInput").value = code;
-            searchCode();
-        }
-
-        function searchCode() {
-            const code = document.getElementById("codeInput").value.trim().toUpperCase();
-            const panel = document.getElementById("resultPanel");
-
-            if (!code) {
-                alert("يرجى إدخال رمز عطل مثل P0300");
-                return;
-            }
-
-            const data = dtcData[code] || {
-                title: `${code} — رمز عطل في منظومة المركبة`,
-                desc: "يتطلب فحص البيانات الحية والفيش والتوصيلات المرتبطة بالرمز.",
-                part: "الوحدة أو الحساس المرتبط بالرمز " + code,
-                fix: "فحص الكود بجهاز الفحص والتأكد من التوصيلات والفيوزات.",
-                diagram: "1000180751.jpg"
-            };
-
-            document.getElementById("resCodeTitle").innerText = data.title;
-            document.getElementById("resVehicle").innerText = getVehicleLabel();
-            document.getElementById("resDesc").innerText = data.desc;
-            document.getElementById("resPart").innerText = data.part;
-            document.getElementById("resFix").innerText = data.fix;
-            panel.style.display = "block";
-
-            if (data.diagram) {
-                showDiagram(data.diagram, `مخطط العطل ${code}`);
-            }
-        }
-
-        function shareWhatsApp() {
-            const car = document.getElementById("resVehicle").innerText || getVehicleLabel();
-            const code = document.getElementById("resCodeTitle").innerText;
-            const desc = document.getElementById("resDesc").innerText;
-            const part = document.getElementById("resPart").innerText;
-            const fix = document.getElementById("resFix").innerText;
-            const text = `🚗 *تقرير فحص أعطال المركبات (Walow Pro Ultra)*\n*المركبة:* ${car}\n*العطل:* ${code}\n*الوصف:* ${desc}\n*القطعة / الحساس المسؤول:* ${part}\n*الإصلاح المطلوب:* ${fix}\n*حقوق الملكية والبرمجة: محمد ولو*`;
-            window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
-        }
-
-        changeVehicle();
-    </script>
-</body>
-</html>
+                <div class="row-2">
+                    <button type="button" class="btn btn-speak" id="btnSpeak" onclick="speakReport()">🔊 نطق التقرير بالصوت البشري</button>
+                  
