@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تطبيق فحص أعطال السيارات (الورش)</title>
+    <title>Walow Pro Ultra — حقوق الملكية: محمد ولو</title>
     <style>
         * {
             box-sizing: border-box;
@@ -13,25 +13,72 @@
         }
 
         body {
-            background-color: #090d16;
+            background-color: #060b16;
             color: #f1f5f9;
             padding: 16px;
             min-height: 100vh;
         }
 
+        .lock-screen {
+            position: fixed;
+            inset: 0;
+            background: #040812;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .lock-box {
+            width: 100%;
+            max-width: 430px;
+            background: #101a2e;
+            border: 1px solid #f59e0b;
+            border-radius: 16px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .lock-box h2 {
+            color: #fbbf24;
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .lock-box p {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+
+        .lock-err {
+            color: #f87171;
+            font-size: 13px;
+            font-weight: 700;
+            min-height: 20px;
+            margin-top: 8px;
+        }
+
         .container {
-            max-width: 680px;
+            max-width: 780px;
             margin: 0 auto;
-            background: #131b2e;
-            border: 1px solid #24324d;
+            background: #101a2e;
+            border: 1px solid #243658;
             border-radius: 16px;
             padding: 20px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+            display: none;
+        }
+
+        .container.unlocked {
+            display: block;
         }
 
         .header {
             text-align: center;
-            background: #0b1120;
+            background: #080f1e;
             border: 1px solid #f59e0b;
             border-radius: 12px;
             padding: 14px;
@@ -61,25 +108,37 @@
             margin-bottom: 6px;
         }
 
-        select, input[type="text"] {
+        select, input[type="text"], input[type="password"] {
             width: 100%;
-            padding: 12px;
+            padding: 11px 12px;
             border-radius: 10px;
             border: 1px solid #334155;
-            background: #0b1120;
+            background: #080f1e;
             color: #ffffff;
-            font-size: 15px;
+            font-size: 14px;
             outline: none;
         }
 
-        select:focus, input[type="text"]:focus {
+        select:focus, input[type="text"]:focus, input[type="password"]:focus {
             border-color: #38bdf8;
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .row-2 {
+                grid-template-columns: 1fr;
+            }
         }
 
         .vehicle-box {
             position: relative;
-            background: #0b1120;
-            border: 1px solid #24324d;
+            background: #060c18;
+            border: 1px solid #243658;
             border-radius: 12px;
             padding: 12px;
             margin-bottom: 14px;
@@ -87,13 +146,20 @@
             overflow: hidden;
         }
 
-        .vehicle-box img {
+        .vehicle-box img, .vehicle-box svg {
             width: 100%;
-            max-height: 210px;
-            object-fit: cover;
+            max-height: 295px;
+            object-fit: contain;
             border-radius: 8px;
             display: block;
             margin: 0 auto;
+        }
+
+        .vehicle-caption {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #38bdf8;
+            font-weight: 700;
         }
 
         .scan-line {
@@ -106,6 +172,7 @@
             box-shadow: 0 0 12px #22d3ee;
             display: none;
             animation: scanAnim 1.8s linear infinite;
+            z-index: 10;
         }
 
         @keyframes scanAnim {
@@ -119,7 +186,7 @@
             padding: 12px 14px;
             border: none;
             border-radius: 10px;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 700;
             cursor: pointer;
             margin-top: 6px;
@@ -133,6 +200,12 @@
         .btn-search {
             background: #0284c7;
             color: #ffffff;
+        }
+
+        .btn-slate {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
         }
 
         .btn-wa {
@@ -171,8 +244,8 @@
         }
 
         .stat {
-            background: #0b1120;
-            border: 1px solid #24324d;
+            background: #080f1e;
+            border: 1px solid #243658;
             border-radius: 10px;
             padding: 10px;
             text-align: center;
@@ -192,7 +265,7 @@
         .result-panel {
             display: none;
             margin-top: 16px;
-            background: #0b1120;
+            background: #080f1e;
             border: 1px solid #334155;
             border-right: 4px solid #ef4444;
             border-radius: 12px;
@@ -222,32 +295,85 @@
             font-size: 13px;
             text-align: center;
         }
+
+        .footer {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+            border-top: 1px solid #243658;
+            padding-top: 12px;
+        }
     </style>
 </head>
-<body>
-    <div class="container">
+<body oncontextmenu="return false;">
+
+    <!-- قفل كلمة المرور وحقوق الملكية -->
+    <div id="lockScreen" class="lock-screen">
+        <div class="lock-box">
+            <h2>🔐 Walow Pro Ultra</h2>
+            <p>© جميع حقوق الملكية محفوظة لـ: <strong>محمد ولو</strong><br>يُمنع نسخ التطبيق أو مشاركته مع الآخرين دون إذن.<br>كلمة المرور الافتراضية: <strong>WALOW2026</strong></p>
+            <div class="form-group">
+                <label for="passInput">أدخل كلمة المرور:</label>
+                <input type="password" id="passInput" placeholder="WALOW2026" onkeydown="if(event.key==='Enter') unlockApp()">
+            </div>
+            <button type="button" class="btn btn-search" onclick="unlockApp()">🔓 دخول</button>
+            <div id="lockErr" class="lock-err"></div>
+        </div>
+    </div>
+
+    <div id="mainApp" class="container">
         <div class="header">
-            <h1>🚗 تطبيق فحص أعطال السيارات (الورش)</h1>
-            <p>تصميم وبرمجة: أستاذي محمد ولو</p>
+            <h1>🚗 تطبيق فحص أعطال المركبات (الورش)</h1>
+            <p>© حقوق الملكية والبرمجة: أستاذي محمد ولو</p>
         </div>
 
-        <!-- 1. اختيار المركبة -->
-        <div class="form-group">
-            <label for="vehicleSelect">1. اختر نوع المركبة:</label>
-            <select id="vehicleSelect" onchange="changeVehicle()">
-                <option value="sedan">تكسي / سيدان (Sedan)</option>
-                <option value="suv">دفع رباعي / عائلي (SUV)</option>
-                <option value="pickup">بيك أب / ناقلة (Pickup)</option>
-                <option value="truck">شاحنة (Truck)</option>
-            </select>
+        <!-- 1. اختيار نوع المركبة ومجلد الصور -->
+        <div class="row-2">
+            <div class="form-group">
+                <label for="vehicleSelect">1. اختر نوع المركبة:</label>
+                <select id="vehicleSelect" onchange="changeVehicle()">
+                    <option value="sedan">تكسي / سيدان (1000180773.jpg)</option>
+                    <option value="suv">سيارة عائلية / SUV (1000180774.jpg)</option>
+                    <option value="pickup">بيك أب / ناقلة (1000180775.jpg)</option>
+                    <option value="truck">شاحنة ثقيلة (1000180776.jpg)</option>
+                    <option value="ev">كهربائية / بطارية (1000180772.jpg)</option>
+                    <option value="bus">باصات / حافلات (1000180771.jpg)</option>
+                    <option value="moto">ميتورات / دراجات (1000180770.jpg)</option>
+                    <option value="other">نوع سيارة أخرى (مخصص)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="imgFolderInput">مجلد الصور (اختياري، مثلاً images/):</label>
+                <input type="text" id="imgFolderInput" placeholder="مثال: images/ أو اتركه فارغاً" oninput="changeVehicle()">
+            </div>
+        </div>
+
+        <div id="customNameGroup" class="form-group" style="display: none;">
+            <label for="customNameInput">اكتب اسم السيارة أو المركبة الأخرى:</label>
+            <input type="text" id="customNameInput" placeholder="مثال: كيا، تويوتا، هيونداي، جرار..." oninput="updateCaptionOnly()">
         </div>
 
         <div class="vehicle-box">
             <div id="scanLine" class="scan-line"></div>
-            <img id="mainImage" src="https://upload.wikimedia.org/wikipedia/commons/2/2b/2015_Mazda3_2.0_SE-L_Nav_Automatic_Sedan_2.0.jpg" alt="صورة المركبة" onerror="useFallbackCar()">
+            <div id="mediaStage"></div>
+            <div id="vehicleCaption" class="vehicle-caption">المركبة الحالية: تكسي / سيدان</div>
         </div>
 
-        <button type="button" class="btn btn-scan" onclick="startAutoScan()">📡 اتصال OBD-II وفحص تلقائي</button>
+        <div class="row-2">
+            <button type="button" class="btn btn-scan" onclick="startAutoScan()">📡 اتصال OBD-II وفحص تلقائي</button>
+            <button type="button" class="btn btn-slate" onclick="showDiagram('1000180753.jpg', 'شاشة القراءات الحية OBD-II')">📊 القراءات الحية</button>
+        </div>
+
+        <div class="chips" style="justify-content: center; margin-bottom: 10px;">
+            <button type="button" class="chip" onclick="showDiagram('1000180757.jpg', 'البطارية والدينامو والفولتية')">🔋 البطارية والدينامو</button>
+            <button type="button" class="chip" onclick="showDiagram('1000180754.jpg', 'مسارات الزيت والتبريد والحساسات')">🛢️ الزيت والتبريد</button>
+            <button type="button" class="chip" onclick="showDiagram('1000180751.jpg', 'حساسات الهواء والأكسجين والكرنك')">🎛️ الحساسات</button>
+            <button type="button" class="chip" onclick="showDiagram('1000180752.jpg', 'القطع والفلاتر والتوربو والمساعدات')">🔧 القطع والفلاتر</button>
+            <button type="button" class="chip" onclick="showDiagram('1000180756.jpg', 'رموز المؤشرات والتحذيرات')">⚠️ المؤشرات</button>
+            <button type="button" class="chip" onclick="showDiagram('1000180750.jpg', 'ملخص التقرير النهائي والتكلفة')">📄 التقرير النهائي</button>
+        </div>
+
         <div id="scanAlert" class="alert-msg">✅ تم الاتصال بنجاح بقارئ OBD-II وقراءة الحساسات!</div>
 
         <div class="telemetry">
@@ -268,11 +394,13 @@
         <!-- 2. خانة إدخال رمز العطل مثل P0300 -->
         <div class="form-group" style="margin-top: 16px;">
             <label for="codeInput">2. أدخل رمز العطل (مثال: P0300):</label>
-            <input type="text" id="codeInput" placeholder="اكتب الرمز مثل P0300 أو P0171 أو P0505..." onkeydown="if(event.key==='Enter') searchCode()">
+            <input type="text" id="codeInput" placeholder="اكتب الرمز مثل P0300 أو P0171 أو P0505 أو P0562..." onkeydown="if(event.key==='Enter') searchCode()">
             <div class="chips">
                 <button type="button" class="chip" onclick="pickCode('P0300')">P0300</button>
                 <button type="button" class="chip" onclick="pickCode('P0171')">P0171</button>
                 <button type="button" class="chip" onclick="pickCode('P0505')">P0505</button>
+                <button type="button" class="chip" onclick="pickCode('P0562')">P0562</button>
+                <button type="button" class="chip" onclick="pickCode('P0118')">P0118</button>
             </div>
         </div>
 
@@ -281,116 +409,133 @@
         <!-- لوحة النتيجة -->
         <div id="resultPanel" class="result-panel">
             <h2 id="resCodeTitle">الرمز</h2>
+            <div class="result-row"><strong>المركبة:</strong> <span id="resVehicle" style="color:#38bdf8;"></span></div>
             <div class="result-row"><strong>الوصف:</strong> <span id="resDesc"></span></div>
-            <div class="result-row"><strong>القطعة المسؤولة:</strong> <span id="resPart" style="color:#fbbf24;"></span></div>
+            <div class="result-row"><strong>القطعة / الحساس المسؤول:</strong> <span id="resPart" style="color:#fbbf24;"></span></div>
             <div class="result-row"><strong>الإصلاح المطلوب:</strong> <span id="resFix" style="color:#4ade80;"></span></div>
-            <button type="button" class="btn btn-wa" onclick="shareWhatsApp()">📲 إرسال التقرير عبر واتساب</button>
+            <div class="row-2">
+                <button type="button" class="btn btn-wa" onclick="shareWhatsApp()">📲 إرسال التقرير عبر واتساب</button>
+                <button type="button" class="btn btn-slate" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            © جميع حقوق الملكية محفوظة لـ: <strong>محمد ولو</strong> — Walow Pro Ultra
         </div>
     </div>
 
     <script>
+        const ACCESS_PASS = "WALOW2026";
+
+        function unlockApp() {
+            const val = document.getElementById("passInput").value.trim();
+            if (val === ACCESS_PASS) {
+                sessionStorage.setItem("walow_unlocked", "1");
+                document.getElementById("lockScreen").style.display = "none";
+                document.getElementById("mainApp").classList.add("unlocked");
+                document.getElementById("lockErr").innerText = "";
+            } else {
+                document.getElementById("lockErr").innerText = "كلمة المرور غير صحيحة — حقوق الملكية: محمد ولو";
+            }
+        }
+
+        if (sessionStorage.getItem("walow_unlocked") === "1") {
+            document.getElementById("lockScreen").style.display = "none";
+            document.getElementById("mainApp").classList.add("unlocked");
+        }
+
         const dtcData = {
             "P0300": {
                 title: "P0300 — تقطيع عشوائي في المحرك (Random Misfire)",
                 desc: "عدم انتظام الاحتراق داخل الأسطوانات مما يسبب اهتزاز المحرك وصعوبة التشغيل.",
-                part: "شمعات الاحتراق (البواجي)، الكويلات، أو البخاخات.",
-                fix: "فحص البواجي وتغيير التالف منها، وفحص الكويلات وضغط طرمبة البنزين."
+                part: "شمعات الاحتراق (البواجي)، الكويلات، البخاخات، أو حساس الكرنك.",
+                fix: "فحص البواجي والبخاخات ومقارنة حالتها وتغيير التالف وفحص الكويلات.",
+                diagram: "1000180758.jpg"
             },
             "P0171": {
                 title: "P0171 — خليط الوقود فقير (System Too Lean)",
                 desc: "نسبة الهواء أعلى من الوقود في المحرك، مما يسبب تفتفة وضعف سحب.",
-                part: "حساس الأكسجين (O2 Sensor) أو طرمبة البنزين.",
-                fix: "فحص خراطيم الهواء من التشققات، وتنظيف البخاخات وحساس الأكسجين."
+                part: "منظومة الوقود، طرمبة البنزين، البخاخات، أو حساس الأكسجين.",
+                fix: "فحص ضغط الوقود وخراطيم الهواء وتنظيف البخاخات وحساس الأكسجين.",
+                diagram: "1000180765.jpg"
             },
             "P0505": {
                 title: "P0505 — خلل في نظام التحكم بالهواء الخامل (Idle Control System)",
                 desc: "عدم استقرار دورات المحرك عند الوقوف (RPM يرتفع وينخفض لوحده).",
                 part: "حساس الأيدل (IAC Valve) أو بوابة الهواء (Throttle Body).",
-                fix: "تنظيف بوابة الهواء وحساس الأيدل وإعادة برمجتها."
+                fix: "تنظيف بوابة الهواء وحساس الأيدل وإعادة برمجتها.",
+                diagram: "1000180751.jpg"
+            },
+            "P0562": {
+                title: "P0562 — انخفاض فولتية النظام الكهربائي",
+                desc: "هبوط الفولتية أو ضعف شحن البطارية وتلف/كبريت الخلايا.",
+                part: "البطارية، الدينامو، أو أقطاب وكوابل البطارية.",
+                fix: "فحص البطارية والدينامو وتنظيف الأقطاب والتأكد من ثبات الفولتية.",
+                diagram: "1000180757.jpg"
+            },
+            "P0118": {
+                title: "P0118 — ارتفاع إشارة حساس حرارة المحرك",
+                desc: "ارتفاع قراءة حرارة المحرك أو خلل في مسار التبريد والزيت.",
+                part: "حساس حرارة التبريد، الثرموستات، الرديتر، أو مستوى الزيت.",
+                fix: "فحص حساس الحرارة ومستوى سائل التبريد والزيت والمراوح.",
+                diagram: "1000180754.jpg"
             }
         };
 
-        const vehicleImages = {
-            sedan: "https://upload.wikimedia.org/wikipedia/commons/2/2b/2015_Mazda3_2.0_SE-L_Nav_Automatic_Sedan_2.0.jpg",
-            suv: "https://upload.wikimedia.org/wikipedia/commons/6/63/2020_Toyota_RAV4_Excel_HEV_CVT_2.5.jpg",
-            pickup: "https://upload.wikimedia.org/wikipedia/commons/2/2b/2016_Toyota_Hilux_Invincible_D-4D_4WD_2.4_Front.jpg",
-            truck: "https://upload.wikimedia.org/wikipedia/commons/1/1b/Volvo_FH16_globetrotter_2012.jpg"
+        const vehiclesMap = {
+            sedan: { label: "تكسي / سيدان", file: "1000180773.jpg" },
+            suv: { label: "سيارة عائلية / SUV", file: "1000180774.jpg" },
+            pickup: { label: "بيك أب / ناقلة", file: "1000180775.jpg" },
+            truck: { label: "شاحنة ثقيلة", file: "1000180776.jpg" },
+            ev: { label: "كهربائية / بطارية", file: "1000180772.jpg" },
+            bus: { label: "باصات / حافلات", file: "1000180771.jpg" },
+            moto: { label: "ميتورات / دراجات", file: "1000180770.jpg" },
+            other: { label: "مركبة مخصصة", file: "1000180773.jpg" }
         };
 
-        function useFallbackCar() {
-            const img = document.getElementById("mainImage");
-            const svgFallback = encodeURIComponent(
-                '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="220" viewBox="0 0 600 220">' +
-                '<rect width="600" height="220" fill="#0b1120"/>' +
-                '<path d="M90 150 L115 115 L205 110 L265 68 L395 68 L455 110 L515 118 L525 152 L482 154 A36 36 0 0 0 410 154 L190 154 A36 36 0 0 0 118 154 Z" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="2.5"/>' +
-                '<circle cx="154" cy="154" r="30" fill="#090d16" stroke="#38bdf8" stroke-width="3"/>' +
-                '<circle cx="446" cy="154" r="30" fill="#090d16" stroke="#38bdf8" stroke-width="3"/>' +
-                '<text x="300" y="34" text-anchor="middle" fill="#fbbf24" font-size="15" font-family="sans-serif">Walow Vehicle Preview</text>' +
-                '</svg>'
-            );
-            img.onerror = null;
-            img.src = "data:image/svg+xml," + svgFallback;
+        function getFolderPrefix() {
+            const raw = document.getElementById("imgFolderInput").value.trim();
+            if (!raw) return "";
+            return raw.endsWith("/") ? raw : raw + "/";
+        }
+
+        function getVehicleLabel() {
+            const kind = document.getElementById("vehicleSelect").value;
+            if (kind === "other") {
+                return document.getElementById("customNameInput").value.trim() || "مركبة مخصصة";
+            }
+            return (vehiclesMap[kind] && vehiclesMap[kind].label) || "مركبة";
+        }
+
+        function updateCaptionOnly() {
+            const kind = document.getElementById("vehicleSelect").value;
+            const file = (vehiclesMap[kind] && vehiclesMap[kind].file) || "";
+            document.getElementById("vehicleCaption").innerText = `المركبة الحالية: ${getVehicleLabel()} — ${getFolderPrefix() + file}`;
+        }
+
+        function fallbackSvgHtml(titleText) {
+            return `
+                <svg viewBox="0 0 600 190" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="600" height="190" fill="#060c18"/>
+                    <path d="M85 152 L105 116 L195 110 L265 68 L395 68 L452 110 L522 118 L532 152 Z" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2.5"/>
+                    <circle cx="155" cy="154" r="28" fill="#090d16" stroke="#38bdf8" stroke-width="3"/>
+                    <circle cx="445" cy="154" r="28" fill="#090d16" stroke="#38bdf8" stroke-width="3"/>
+                    <text x="300" y="28" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="bold">${titleText}</text>
+                </svg>
+            `;
+        }
+
+        function showDiagram(fileName, captionText) {
+            const stage = document.getElementById("mediaStage");
+            const fullSrc = getFolderPrefix() + fileName;
+            document.getElementById("vehicleCaption").innerText = `${captionText} — ${fullSrc}`;
+            stage.innerHTML = `<img id="activeImg" src="${fullSrc}" alt="${captionText}">`;
+            document.getElementById("activeImg").onerror = function () {
+                stage.innerHTML = fallbackSvgHtml(captionText);
+            };
         }
 
         function changeVehicle() {
-            const selectVal = document.getElementById("vehicleSelect").value;
-            const img = document.getElementById("mainImage");
-            img.onerror = useFallbackCar;
-            img.src = vehicleImages[selectVal] || vehicleImages.sedan;
-        }
-
-        function startAutoScan() {
-            const line = document.getElementById("scanLine");
-            const alertBox = document.getElementById("scanAlert");
-            line.style.display = "block";
-            alertBox.style.display = "none";
-
-            setTimeout(() => {
-                line.style.display = "none";
-                alertBox.style.display = "block";
-                document.getElementById("voltVal").innerText = "14.2 V";
-                document.getElementById("tempVal").innerText = "90 °C";
-                document.getElementById("rpmVal").innerText = "2500 RPM";
-                pickCode("P0300");
-            }, 1000);
-        }
-
-        function pickCode(code) {
-            document.getElementById("codeInput").value = code;
-            searchCode();
-        }
-
-        function searchCode() {
-            const code = document.getElementById("codeInput").value.trim().toUpperCase();
-            const panel = document.getElementById("resultPanel");
-
-            if (!code) {
-                alert("يرجى إدخال رمز عطل مثل P0300");
-                return;
-            }
-
-            const data = dtcData[code] || {
-                title: `${code} — رمز عطل في منظومة المركبة`,
-                desc: "يتطلب فحص البيانات الحية والفيش والتوصيلات المرتبطة بالرمز.",
-                part: "الوحدة أو الحساس المرتبط بالرمز " + code,
-                fix: "فحص الكود بجهاز الفحص والتأكد من التوصيلات والفيوزات."
-            };
-
-            document.getElementById("resCodeTitle").innerText = data.title;
-            document.getElementById("resDesc").innerText = data.desc;
-            document.getElementById("resPart").innerText = data.part;
-            document.getElementById("resFix").innerText = data.fix;
-            panel.style.display = "block";
-        }
-
-        function shareWhatsApp() {
-            const code = document.getElementById("resCodeTitle").innerText;
-            const desc = document.getElementById("resDesc").innerText;
-            const part = document.getElementById("resPart").innerText;
-            const fix = document.getElementById("resFix").innerText;
-            const text = `🚗 *تقرير فحص أعطال السيارات (Walow Pro)*\n*العطل:* ${code}\n*الوصف:* ${desc}\n*القطعة المسؤولة:* ${part}\n*الإصلاح المطلوب:* ${fix}\n*تصميم وبرمجة: أستاذي محمد ولو*`;
-            window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
-        }
-    </script>
-</body>
-</html>
+            const kind = document.getElementById("vehicleSelect").value;
+            document.getElementById("customNameGroup").style.display = kind === "other" ? "block" : "none";
+            const 
