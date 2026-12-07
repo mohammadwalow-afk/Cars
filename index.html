@@ -1,171 +1,698 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" id="htmlRoot">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تطبيق فحص أعطال السيارات - Walow Pro</title>
+    <meta name="theme-color" content="#060b16">
+    <meta name="author" content="محمد ولو — Mohammad Walow">
+    <title id="appTitle">Walow Pro Ultra — حقوق الملكية: محمد ولو</title>
     <style>
         :root {
-            --bg-dark: #070d19;
-            --card-bg: #111d35;
-            --neon-blue: #00e5ff;
-            --neon-gold: #ffb703;
-            --danger: #ff4d4d;
-            --success: #00e676;
+            --bg-main: #050a14;
+            --bg-panel: #0c1528;
+            --bg-card: #111e38;
+            --bg-soft: #172748;
+            --border-line: #253c6a;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --neon-cyan: #00e5ff;
+            --neon-amber: #ffb703;
+            --neon-green: #00e676;
+            --neon-red: #ff4d4d;
         }
-        body {
-            background-color: var(--bg-dark);
-            color: #ffffff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+        * {
+            box-sizing: border-box;
             margin: 0;
-            padding: 15px;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #102142 0%, var(--bg-main) 68%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        /* شاشة القفل بكلمة المرور وحقوق الملكية */
+        .lock-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at top, #132852 0%, #040812 75%);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lock-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-card);
+            border: 1px solid rgba(0, 229, 255, 0.45);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
             text-align: center;
         }
-        .app-header {
-            background: linear-gradient(135deg, #111d35, #1b2e52);
-            padding: 15px;
-            border-radius: 15px;
-            border: 1px solid var(--neon-blue);
-            box-shadow: 0 0 15px rgba(0, 229, 255, 0.15);
-            margin-bottom: 15px;
+
+        .lock-card h2 {
+            color: var(--neon-cyan);
+            font-size: 20px;
+            margin-bottom: 6px;
         }
-        .app-header h2 { margin: 0; color: var(--neon-blue); font-size: 20px; }
-        .app-header p { margin: 5px 0 0; color: var(--neon-gold); font-size: 13px; }
-        .card { background: var(--card-bg); padding: 15px; border-radius: 15px; margin-bottom: 15px; border: 1px solid #233554; }
+
+        .owner-tag {
+            display: inline-block;
+            background: rgba(255, 183, 3, 0.14);
+            color: var(--neon-amber);
+            border: 1px solid rgba(255, 183, 3, 0.4);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .lock-note {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .lock-err {
+            color: var(--neon-red);
+            font-size: 12px;
+            font-weight: 700;
+            min-height: 18px;
+            margin-top: 8px;
+        }
+
+        .app-shell {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: none;
+        }
+
+        .app-shell.unlocked {
+            display: block;
+        }
+
+        .topbar {
+            background: linear-gradient(135deg, rgba(17, 30, 56, 0.96), rgba(8, 16, 32, 0.99));
+            border: 1px solid var(--border-line);
+            border-radius: 16px;
+            padding: 15px 20px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .brand-box h1 {
+            font-size: 20px;
+            color: var(--neon-cyan);
+        }
+
+        .brand-box p {
+            font-size: 12px;
+            color: var(--neon-amber);
+            margin-top: 3px;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .pill-btn {
+            background: var(--bg-soft);
+            color: var(--text-main);
+            border: 1px solid var(--border-line);
+            padding: 8px 13px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .pill-btn:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+
+        .pill-btn.active {
+            background: var(--neon-cyan);
+            color: #04101f;
+            border-color: var(--neon-cyan);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            background: rgba(255, 77, 77, 0.14);
+            color: var(--neon-red);
+            border: 1px solid rgba(255, 77, 77, 0.4);
+        }
+
+        .status-badge.connected {
+            background: rgba(0, 230, 118, 0.14);
+            color: var(--neon-green);
+            border-color: rgba(0, 230, 118, 0.45);
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        .top-screens {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 980px) {
+            .top-screens {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            margin-bottom: 16px;
+        }
+
+        .panel-title {
+            font-size: 15px;
+            color: var(--neon-cyan);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vehicle-stage {
+            position: relative;
+            background: radial-gradient(circle at center, rgba(0, 229, 255, 0.08), #060d1c 75%);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            border-radius: 14px;
+            padding: 14px;
+            min-height: 295px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .scan-beam {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+            box-shadow: 0 0 16px var(--neon-cyan);
+            display: none;
+            z-index: 25;
+            animation: beamMove 2s linear infinite;
+        }
+
+        @keyframes beamMove {
+            0% { top: 0%; }
+            50% { top: 98%; }
+            100% { top: 0%; }
+        }
+
+        .vehicle-canvas-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .vehicle-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .fault-node {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--neon-red);
+            border: 3px solid #ffffff;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 20px rgba(255, 77, 77, 0.95);
+            cursor: pointer;
+            z-index: 20;
+            display: none;
+            animation: radarPulse 1.25s infinite;
+        }
+
+        .fault-node.warn {
+            background: var(--neon-amber);
+            box-shadow: 0 0 20px rgba(255, 183, 3, 0.95);
+        }
+
+        .fault-node.info {
+            background: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.95);
+        }
+
+        @keyframes radarPulse {
+            0% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.85); }
+            70% { transform: translate(-50%, -50%) scale(1.32); box-shadow: 0 0 0 16px rgba(255, 77, 77, 0); }
+            100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); }
+        }
+
+        .surge-overlay {
+            position: absolute;
+            width: 86px;
+            height: 86px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 18;
+            display: none;
+        }
+
+        .surge-overlay.active {
+            display: block;
+            animation: surgeFlash 0.9s ease-in-out infinite alternate;
+        }
+
+        @keyframes surgeFlash {
+            0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.75; }
+            100% { transform: translate(-50%, -50%) scale(1.16); opacity: 1; }
+        }
+
+        .vehicle-hud-bar {
+            width: 100%;
+            margin-top: 12px;
+            background: rgba(5, 10, 20, 0.9);
+            border: 1px solid var(--border-line);
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .second-screen-box {
+            background: linear-gradient(180deg, #070e1d 0%, #0b1730 100%);
+            border: 1px solid rgba(255, 183, 3, 0.45);
+            border-radius: 14px;
+            padding: 14px;
+            min-height: 295px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .second-screen-visual {
+            background: rgba(4, 9, 20, 0.85);
+            border: 1px dashed rgba(0, 229, 255, 0.35);
+            border-radius: 12px;
+            padding: 12px;
+            min-height: 175px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .second-screen-caption {
+            font-size: 13px;
+            color: var(--neon-amber);
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .second-screen-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            line-height: 1.5;
+        }
+
+        .telemetry-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        @media (min-width: 600px) {
+            .telemetry-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .gauge-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-line);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .gauge-card span {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .gauge-card strong {
+            font-size: 16px;
+            color: var(--neon-green);
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 980px) {
+            .controls-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .mode-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 12px;
+        }
+
+        .mode-tab {
+            background: var(--bg-panel);
+            color: var(--text-muted);
+            border: 1px solid var(--border-line);
+            padding: 8px 11px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .mode-tab.active {
+            background: rgba(0, 229, 255, 0.16);
+            color: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+        }
+
+        .sub-section {
+            display: none;
+        }
+
+        .sub-section.active {
+            display: block;
+        }
+
+        .field-group {
+            margin-bottom: 11px;
+            text-align: right;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
         select, input {
-            width: 100%; box-sizing: border-box; padding: 12px; margin: 8px 0;
-            border-radius: 10px; border: 1px solid #3a506b; background: var(--bg-dark);
-            color: #fff; font-size: 15px; outline: none;
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-line);
+            background: var(--bg-panel);
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
         }
-        select:focus, input:focus { border-color: var(--neon-blue); }
+
+        select:focus, input:focus {
+            border-color: var(--neon-cyan);
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
         .btn {
-            width: 100%; padding: 12px; margin: 6px 0; border-radius: 10px;
-            border: none; font-size: 16px; font-weight: bold; cursor: pointer;
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: none;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 6px;
+            transition: 0.2s;
         }
-        .btn-primary { background: var(--neon-blue); color: #000; }
-        .btn-scan { background: linear-gradient(45deg, #ffb703, #fb8500); color: #000; }
-        .btn-whatsapp { background: #25D366; color: #fff; }
-        .btn-pdf { background: #3a506b; color: #fff; }
-        .image-box { position: relative; margin: 10px 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--neon-blue); background: #050912; }
-        .image-box img { width: 100%; display: block; max-height: 250px; object-fit: cover; opacity: 0.85; }
-        .scanner-line {
-            position: absolute; top: 0; left: 0; width: 100%; height: 4px;
-            background: var(--neon-blue); box-shadow: 0 0 15px var(--neon-blue);
-            display: none; animation: scanAnim 2s infinite linear;
+
+        .btn-cyan {
+            background: var(--neon-cyan);
+            color: #041122;
         }
-        @keyframes scanAnim { 0% { top: 0%; } 50% { top: 98%; } 100% { top: 0%; } }
-        .result-panel {
-            display: none; text-align: right; background: #0a1122; padding: 15px;
-            border-radius: 12px; border-right: 5px solid var(--danger); margin-top: 15px;
+
+        .btn-amber {
+            background: linear-gradient(135deg, var(--neon-amber), #f97316);
+            color: #090d16;
         }
-        .result-panel h3 { color: var(--danger); margin: 0 0 8px 0; font-size: 18px; }
-        .info-tag { background: #162442; padding: 8px; border-radius: 8px; margin: 8px 0; font-size: 14px; border-right: 3px solid var(--neon-blue); }
-        .live-stats { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; }
-        .stat-box { flex: 1; background: var(--bg-dark); padding: 10px 5px; border-radius: 10px; border: 1px solid #233554; }
-        .stat-box span { display: block; font-size: 12px; color: #8892b0; }
-        .stat-box strong { color: var(--success); font-size: 16px; }
+
+        .btn-green {
+            background: #16a34a;
+            color: #ffffff;
+        }
+
+        .btn-slate {
+            background: var(--bg-soft);
+            color: var(--text-main);
+            border: 1px solid var(--border-line);
+        }
+
+        .quick-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .mini-chip {
+            background: var(--bg-panel);
+            color: var(--text-main);
+            border: 1px solid var(--border-line);
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .mini-chip:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+
+        .fuse-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .fuse-tile {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-line);
+            border-radius: 10px;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .fuse-tile:hover {
+            border-color: var(--neon-amber);
+        }
+
+        .fuse-tile strong {
+            display: block;
+            font-size: 13px;
+            color: var(--neon-cyan);
+        }
+
+        .fuse-tile small {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .diag-report {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-line);
+            border-right: 4px solid var(--neon-red);
+            border-radius: 12px;
+            padding: 14px;
+            display: none;
+        }
+
+        .diag-report h3 {
+            font-size: 16px;
+            color: var(--neon-red);
+            margin-bottom: 8px;
+        }
+
+        .diag-line {
+            font-size: 13px;
+            line-height: 1.65;
+            margin-bottom: 6px;
+        }
+
+        .archive-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .archive-item {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-line);
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .archive-item:hover {
+            border-color: var(--neon-cyan);
+        }
+
+        .console-log {
+            background: #040811;
+            border: 1px solid var(--border-line);
+            border-radius: 10px;
+            padding: 10px;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            color: #7dd3fc;
+            max-height: 105px;
+            overflow-y: auto;
+            text-align: left;
+            direction: ltr;
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 12px;
+            padding: 10px 0 6px;
+        }
+
+        @media print {
+            .no-print, .lock-screen { display: none !important; }
+            body { background: #ffffff; color: #000000; padding: 0; }
+            .panel, .diag-report, .vehicle-hud-bar, .second-screen-box {
+                background: #ffffff;
+                color: #000000;
+                border: 1px solid #000000;
+                box-shadow: none;
+            }
+        }
     </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
 
-    <div class="app-header">
-        <h2>🚗 تطبيق فحص أعطال السيارات (الورش)</h2>
-        <p>تصميم وبرمجة: أستاذي محمد ولو</p>
+    <!-- شاشة القفل بكلمة المرور وحقوق الملكية -->
+    <div id="lockScreen" class="lock-screen">
+        <div class="lock-card">
+            <h2>🔐 Walow Pro Ultra</h2>
+            <div class="owner-tag">© جميع حقوق الملكية محفوظة لـ: محمد ولو</div>
+            <p class="lock-note">
+                هذا النظام مخصص للمرخص لهم فقط ولا يُسمح بنسخه أو مشاركته مع الآخرين. أدخل كلمة المرور لفتح لوحة الفحص.
+                <br><span style="color: var(--neon-cyan);">كلمة المرور الافتراضية للتجربة: WALOW2026</span>
+            </p>
+            <div class="field-group">
+                <label for="passInput">كلمة المرور:</label>
+                <input type="password" id="passInput" placeholder="أدخل كلمة المرور..." onkeydown="if(event.key==='Enter') unlockApp()">
+            </div>
+            <button type="button" class="btn btn-cyan" onclick="unlockApp()">🔓 دخول إلى النظام</button>
+            <div id="lockErr" class="lock-err"></div>
+        </div>
     </div>
 
-    <!-- قسم اختيار المركبة -->
-    <div class="card">
-        <label style="display:block; text-align:right; font-size:14px; color:#8892b0;">1. اختر نوع المركبة:</label>
-        <select id="vehicleSelect" onchange="changeVehicle()">
-            <option value="sedan">تكسي (سيدان)</option>
-            <option value="suv">سيارة عائلية (SUV)</option>
-            <option value="pickup">بيك أب (ناقلة)</option>
-            <option value="truck">شاحنة ثقيلة</option>
-        </select>
-
-        <div class="image-box">
-            <div id="scanLine" class="scanner-line"></div>
-            <img id="mainImage" src="https://upload.wikimedia.org/wikipedia/commons/2/25/2015_Mazda3_2.0_SE-L_Nav_Automatic_Sedan_2.0.jpg" alt="صورة المركبة">
+    <div id="appShell" class="app-shell">
+        <div class="topbar">
+            <div class="brand-box">
+                <h1 id="headerTitle">⚡ Walow Pro Ultra — حقوق الملكية: محمد ولو</h1>
+                <p id="headerSub">© ملكية فكرية وبرمجية: محمد ولو • فحص شامل • سيارة شفافة • شاشة ثانية</p>
+            </div>
+            <div class="toolbar no-print">
+                <button type="button" id="btnAr" class="pill-btn active" onclick="setLang('ar')">العربية</button>
+                <button type="button" id="btnCkb" class="pill-btn" onclick="setLang('ckb')">کوردی</button>
+                <button type="button" id="btnSim" class="pill-btn" onclick="toggleLiveSimulation()">▶ بث ورشة حي</button>
+                <button type="button" class="pill-btn" onclick="lockApp()">🔒 قفل</button>
+                <div id="connBadge" class="status-badge">
+                    <span class="dot"></span>
+                    <span id="connText">OBD غير متصل</span>
+                </div>
+            </div>
         </div>
 
-        <button class="btn btn-scan" onclick="startAutoScan()">📡 اتصال OBD-II وفحص تلقائي</button>
+        <!-- الصف العلوي: السيارة الشفافة + الشاشة الثانية -->
+        <div class="top-screens">
+            <div class="panel" style="margin-bottom: 0;">
+                <div class="panel-title">
+                    <span>السيارة الشفافة (X-Ray Vehicle) والإضاءة الحية</span>
+                    <button type="button" class="pill-btn no-print" onclick="clearFaults()">مسح الأعطال</button>
         
-        <div class="live-stats">
-            <        "P0300": {
-            title: "P0300 - تقطيع عشوائي في المحرك (Random Misfire)",
-            desc: "عدم انتظام الاحتراق داخل الأسطوانات مما يسبب اهتزاز المحرك وصعوبة التشغيل.",
-            part: "شمعات الاحتراق (البواجي)، الكويلات، أو البخاخات.",
-            fix: "فحص البواجي وتغيير التالف منها، وفحص ضغط طرمبة البنزين."
-        },
-        "P0171": {
-            title: "P0171 - خليط الوقود فقير (System Too Lean)",
-            desc: "نسبة الهواء أعلى من الوقود في المحرك، مما يسبب تفتفة وضعف سحب.",
-            part: "حساس الأكسجين (O2 Sensor) أو طرمبة البنزين.",
-            fix: "فحص خراطيم الهواء من التشققات، وتنظيف البخاخات وحساس الأكسجين."
-        },
-        "P0505": {
-            title: "P0505 - خلل في نظام التحكم بالهواء الخامل (Idle Control System)",
-            desc: "عدم استقرار دورات المحرك عند الوقوف (RPM يرتفع وينخفض لوحده).",
-            part: "حساس الايدل (IAC Valve) أو بوابة الهواء (Throttle Body).",
-            fix: "تنظيف بوابة الهواء وحساس الايدل وإعادة برمجتها."
-        }
-    };
-
-    function changeVehicle() {
-        const select = document.getElementById('vehicleSelect').value;
-        const img = document.getElementById('mainImage');
-        // ربط المركبة بالصور الشفافة المتاحة
-        if(select === 'sedan') img.src = "https://upload.wikimedia.org/wikipedia/commons/2/25/2015_Mazda3_2.0_SE-L_Nav_Automatic_Sedan_2.0.jpg";
-        else if(select === 'suv') img.src = "https://upload.wikimedia.org/wikipedia/commons/6/63/2020_Toyota_RAV4_Excel_HEV_CVT_2.5.jpg";
-        else if(select === 'pickup') img.src = "https://upload.wikimedia.org/wikipedia/commons/2/2b/2016_Toyota_Hilux_Invincible_D-4D_4WD_2.4_Front.jpg";
-        else img.src = "https://upload.wikimedia.org/wikipedia/commons/1/1b/Volvo_FH16_globetrotter_2012.jpg";
-    }
-
-    function startAutoScan() {
-        const line = document.getElementById('scanLine');
-        line.style.display = 'block';
-        setTimeout(() => {
-            line.style.display = 'none';
-            alert('✅ تم الاتصال بنجاح بقارئ OBD-II وقراءة الحساسات!');
-            document.getElementById('voltVal').innerText = "14.2 V";
-            document.getElementById('tempVal').innerText = "90 °C";
-            document.getElementById('rpmVal').innerText = "800 RPM";
-        }, 2500);
-    }
-
-    function searchCode() {
-        const code = document.getElementById('codeInput').value.trim().toUpperCase();
-        const panel = document.getElementById('resultPanel');
-        
-        if(!dtcData[code]) {
-            alert('الرجاء إدخال رمز عطل صحيح (مثل P0300 أو P0101)');
-            return;
-        }
-
-        const data = dtcData[code];
-        document.getElementById('resCodeTitle').innerText = data.title;
-        document.getElementById('resDesc').innerText = data.desc;
-        document.getElementById('resPart').innerText = data.part;
-        document.getElementById('resFix').innerText = data.fix;
-        
-        panel.style.display = 'block';
-    }
-
-    function shareWhatsApp() {
-        const code = document.getElementById('resCodeTitle').innerText;
-        const part = document.getElementById('resPart').innerText;
-        const fix = document.getElementById('resFix').innerText;
-        const text = `🚗 *تقرير فحص أعطال السيارات (Walow Pro)*\n\n*العطل:* ${code}\n*القطعة المسؤولة:* ${part}\n*الإصلاح المطلوب:* ${fix}\n\nتصميم وبرمجة: أستاذي محمد ولو`;
-        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-    }
-</script><script>
-    // قاعدة بيانات أكواد الأعطال الشاملة
-    const dtcData = {
-        "P0101": {
-            title: "P0101 - خلل في حساس تدفق الهواء (MAF)",
-            desc: "قراءة غير صحيحة لكمية الهواء الداخلة للمحرك.",
-            part: "حساس الهواء (MAF Sensor)",
-            fix: "تنظيف الحساس أو استبداله."
-        },
-        "P0300": {
-            title: "P0300 - تقطيع عشوائي في المحرك (Random Misfire)",
